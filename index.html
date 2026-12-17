@@ -7022,3 +7022,40 @@ window.exportHotelReservationsExcel=exportHotelReservationsExcel;
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',disableCloudUi,{once:true});
 })();
 </script>
+
+<style id="grandio-demo-mode-style">.grandio-demo-mode-pill{display:inline-flex;align-items:center;gap:7px;margin-inline:12px;padding:7px 12px;border:1px solid rgba(229,190,93,.65);border-radius:999px;background:rgba(229,190,93,.11);color:#f1d47e;font-size:12px;font-weight:700;white-space:nowrap}.grandio-demo-mode-pill:before{content:"";width:7px;height:7px;border-radius:50%;background:#42d6ba;box-shadow:0 0 8px #42d6ba}</style>
+<script id="grandio-demo-data-seed">
+(()=>{const start=()=>{try{
+ const FLAG='GRANDIO_RMS_DEMO_DATA_SEEDED_V1';
+ const db=window.__grandioDb?.();
+ if(!db||localStorage.getItem(FLAG)==='yes')return;
+ const now=new Date().toISOString(),hotelId='DEMO-HOTEL-MUNEER-001';
+ const hotel={id:hotelId,name:'منير تجريبي',city:'الرياض',type:'فندق',totalRooms:500,active:true,status:'active',createdAt:now,updatedAt:now,notes:'فندق وبيانات تجريبية للعرض — قابلة للتعديل والحذف.'};
+ db.branches=(db.branches||[]).filter(x=>String(x.id)!==hotelId);db.branches.unshift(hotel);
+ const floors=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
+ db.hotelRooms=(db.hotelRooms||[]).filter(x=>String(x.branchId)!==hotelId);
+ for(let f=1;f<=10;f++)for(let n=1;n<=50;n++){const number=String(f*100+n);db.hotelRooms.push({id:'DEMO-ROOM-'+number,branchId:hotelId,number,floor:floors[f-1],type:'double',capacity:2,status:'available',notes:'غرفة تجريبية',createdAt:now,updatedAt:now})}
+ const revs=[
+  ['2026-12-01','إيراد تجريبي — حجوزات الغرف','نقدي',8400],['2026-12-03','إيراد تجريبي — إقامة نزلاء','شبكة مدى',12600],
+  ['2026-12-06','إيراد تجريبي — خدمات الفندق','تحويل بنكي',5750],['2026-12-09','إيراد تجريبي — حجوزات الغرف','نقدي',9300],
+  ['2026-12-12','إيراد تجريبي — إقامة نزلاء','شبكة مدى',14800],['2026-12-15','إيراد تجريبي — خدمات الفندق','تحويل بنكي',6200],
+  ['2026-12-18','إيراد تجريبي — حجوزات الغرف','نقدي',10100]
+ ].map((r,i)=>({id:'DEMO-REV-'+String(i+1).padStart(3,'0'),date:r[0],branchId:hotelId,cafeId:'',source:r[1],label:r[1],amount:r[3],category:r[2],paymentMethod:r[2],reference:'DEMO-REV-'+String(i+1).padStart(3,'0'),note:'بيانات تجريبية للعرض فقط',postingStatus:'posted',postedAt:now,createdAt:now,updatedAt:now}));
+ db.revenues=(db.revenues||[]).filter(x=>!String(x.id||'').startsWith('DEMO-REV-'));db.revenues.unshift(...revs);
+ const exps=[
+  ['2026-12-02','تشغيل','مصروف تجريبي — مستلزمات الضيافة','مشتريات','نقدي',1250],['2026-12-05','صيانة','مصروف تجريبي — صيانة دورية','مورد تجريبي','تحويل بنكي',1850],
+  ['2026-12-08','مرافق وخدمات','مصروف تجريبي — خدمات الفندق','خدمات تجريبية','شبكة مدى',920],['2026-12-11','مشتريات','مصروف تجريبي — مستلزمات الغرف','مورد تجريبي','نقدي',1675],
+  ['2026-12-14','نقل وضيافة','مصروف تجريبي — ضيافة تشغيلية','مورد تجريبي','نقدي',680],['2026-12-17','تشغيل','مصروف تجريبي — احتياجات التشغيل','مشتريات تجريبية','تحويل بنكي',2140]
+ ].map((e,i)=>({id:'DEMO-EXP-'+String(i+1).padStart(3,'0'),date:e[0],branchId:hotelId,cafeId:'',category:e[1],description:e[2],amount:e[5],paymentMethod:e[4],deductionSource:'revenues',revenueDeductionExplicit:true,custodyId:'',autoCustody:false,payee:e[3],reference:'DEMO-EXP-'+String(i+1).padStart(3,'0'),note:'بيانات تجريبية للعرض فقط',createdAt:now,updatedAt:now}));
+ db.expenses=(db.expenses||[]).filter(x=>!String(x.id||'').startsWith('DEMO-EXP-'));db.expenses.unshift(...exps);
+ if(!window.__grandioSave?.())throw new Error('تعذر حفظ بيانات النظام التجريبية');
+ const hrKey='GRANDIO_RMS_COMPANY_HR_MODULE_V1',hr={version:1,employees:[],attendance:[],payroll:[],payrollDeletionTombstones:[],advances:[],externalAdvances:[],requests:[],contracts:[],updatedAt:now};
+ const jobs=['مشرف استقبال','موظف استقبال','مشرف غرف','موظف خدمات','محاسب','مسؤول حجوزات','فني صيانة','مشرف تشغيل','موظف استقبال','مساعد إداري'];
+ for(let i=1;i<=10;i++){const id='DEMO-EMP-'+String(i).padStart(3,'0'),salary=3200+(i-1)*250,name='موظف تجريبي '+String(i).padStart(2,'0');hr.employees.push({id,branchId:hotelId,name,no:String(1000+i),job:jobs[i-1],phone:'',nationalId:'',insuranceStatus:'not_registered',insuranceNo:'',nationality:'',email:'',bankName:'',iban:'',notes:'بيانات موظف تجريبية للعرض فقط',status:'active',qiwaSalaryDeduction:0});hr.contracts.push({id:'DEMO-CON-'+String(i).padStart(3,'0'),employeeId:id,employeeName:name,branchId:hotelId,type:'سنوي',start:'2026-01-01',end:'2027-12-31',status:'نشط',salary,salaryHistory:[{effectiveFrom:'2026-01-01',salary}]})}
+ hr.updatedAt=now;localStorage.setItem(hrKey,JSON.stringify(hr));localStorage.setItem('GRANDIO_RMS_COMPANY_HR_BRANCH_SCOPE_V1',hotelId);localStorage.setItem(FLAG,'yes');
+ const top=document.querySelector('.topbar');if(top&&!top.querySelector('.grandio-demo-mode-pill')){const badge=document.createElement('span');badge.className='grandio-demo-mode-pill';badge.textContent='نسخة عرض · بيانات تجريبية';const brand=top.querySelector('.brand');if(brand)brand.insertAdjacentElement('afterend',badge);else top.prepend(badge)}
+ const refresh=()=>{try{if(typeof renderAll==='function')renderAll();if(typeof renderHotelRooms==='function')renderHotelRooms();if(typeof window.renderHrModule==='function')window.renderHrModule();if(typeof window.applySystemBranding==='function')window.applySystemBranding()}catch(e){console.warn('Grandio demo refresh',e)}};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refresh,{once:true});else setTimeout(refresh,0);
+}catch(e){console.error('Grandio demo seed failed',e)}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(start,600),{once:true});else setTimeout(start,600)})();
+</script>
+
