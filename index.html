@@ -7199,3 +7199,84 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 
 </script>
+
+<script id="grandio-supabase-auth-v1">
+(()=>{
+'use strict';
+const URL='https://dfwvhxfkmxvpexvrspym.supabase.co';
+const KEY='sb_publishable_joO-3V8KiGaQC8j-GBlSXg_bhEYRvH8';
+let client=null,sessionUser=null,pendingOrganizationId=null;
+const q=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function showGate(){const gate=q('authGate');if(gate){gate.hidden=false;gate.style.setProperty('display','grid','important')}q('authLoginPanel')?.setAttribute('hidden','');q('authSetupPanel')?.setAttribute('hidden','');const panel=q('grandioSupabaseAuthPanel');if(panel)panel.hidden=false}
+function message(text,error=false){const el=q('grandioSupabaseAuthMessage');if(!el)return;el.textContent=text;el.classList.toggle('auth-error',!!error);el.style.display=text?'block':'none'}
+function setupProvisioning(user){sessionUser=user;const p=q('grandioSupabaseProvisioning');if(p)p.hidden=false;const email=q('grandioCloudEmail');if(email&&user?.email)email.value=user.email;message('تم تسجيل الدخول سحابيًا، لكن الحساب غير مرتبط بشركة بعد. أنشئ الشركة والفندق الأول أدناه.');}
+function mapRole(role){return role==='owner'?'manager':role}
+async function resolveMembership(user){
+ const {data,error}=await client.from('organization_memberships').select('organization_id,hotel_id,role,active').eq('user_id',user.id).eq('active',true).limit(10);
+ if(error)throw error;
+ const member=(data||[])[0];
+ if(!member)return false;
+ const role=mapRole(member.role);
+ if(!['manager','supervisor','hotelManager','accountant','hr','treasury','reservations'].includes(role))throw new Error('دور المستخدم غير معروف في نسخة النظام.');
+ let localBranch='*';
+ if(member.hotel_id){
+  const {data:hotel,error:hotelError}=await client.from('hotels').select('name').eq('id',member.hotel_id).maybeSingle();
+  if(hotelError)throw hotelError;
+  const local=(window.__grandioDb?.()?.branches||[]).find(b=>String(b.name||'').trim()===String(hotel?.name||'').trim());
+  if(local)localBranch=String(local.id);
+  else if(role!=='manager')throw new Error('حسابك مرتبط بفندق سحابي، لكن بيانات هذا الفندق لم تُربط بالنسخة المحلية بعد. سنكمل ربط بيانات الفنادق في المرحلة التالية.');
+ }
+ sessionUser=user;
+ authCurrent={id:user.id,username:user.email||'مستخدم سحابي',role,branchId:localBranch,cloudAuth:true,organizationId:member.organization_id,hotelId:member.hotel_id||null};
+ if(typeof applyRolePermissions==='function')applyRolePermissions();
+ if(typeof unlockApp==='function')unlockApp();
+ const badge=q('authUserBadge');if(badge)badge.textContent=(typeof authRoleName==='function'?authRoleName(role):role)+' · سحابي';
+ if(q('authPasswordButton'))q('authPasswordButton').style.display='none';
+ const note='تم الدخول عبر Supabase Auth. بيانات التشغيل ما زالت محلية في هذه المرحلة ولم تُزامَن بعد.';
+ if(typeof toast==='function')toast(note);
+ return true;
+}
+async function afterAuth(user){
+ const found=await resolveMembership(user);
+ if(!found)setupProvisioning(user);
+}
+async function ensureClient(){
+ if(client)return client;
+ if(window.supabase?.createClient){client=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});window.__grandioSupabase=client;return client}
+ await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=resolve;s.onerror=()=>reject(new Error('تعذر تحميل مكتبة Supabase؛ تحقق من الإنترنت'));document.head.appendChild(s)});
+ if(!window.supabase?.createClient)throw new Error('تعذر تهيئة مكتبة Supabase');
+ client=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});window.__grandioSupabase=client;return client;
+}
+async function login(e){e.preventDefault();message('');const btn=q('grandioCloudLoginButton');if(btn){btn.disabled=true;btn.textContent='جارٍ تسجيل الدخول…'}
+ try{await ensureClient();const email=q('grandioCloudEmail').value.trim(),password=q('grandioCloudPassword').value;const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;await afterAuth(data.user||data.session?.user)}catch(err){message('تعذر تسجيل الدخول: '+(err?.message||'تحقق من البريد وكلمة المرور وإعدادات Supabase Auth'),true)}finally{if(btn){btn.disabled=false;btn.textContent='دخول سحابي'}}
+}
+async function createOrganization(e){e.preventDefault();message('');const btn=q('grandioCreateOrgButton');if(btn){btn.disabled=true;btn.textContent='جارٍ إنشاء الشركة والفندق…'}
+ try{
+  await ensureClient();
+  if(!sessionUser){const {data,error}=await client.auth.getUser();if(error)throw error;sessionUser=data.user}
+  if(!sessionUser)throw new Error('انتهت جلسة الدخول؛ سجّل الدخول مرة أخرى.');
+  const orgName=q('grandioOrgName').value.trim(),hotelName=q('grandioHotelName').value.trim();
+  if(orgName.length<2||hotelName.length<2)throw new Error('اكتب اسم الشركة واسم الفندق (حرفان على الأقل).');
+  if(!pendingOrganizationId){const {data,error}=await client.from('organizations').insert({name:orgName,created_by:sessionUser.id}).select('id').single();if(error)throw error;pendingOrganizationId=data.id}
+  const {error:hotelError}=await client.from('hotels').insert({organization_id:pendingOrganizationId,name:hotelName});if(hotelError)throw hotelError;
+  const ok=await resolveMembership(sessionUser);if(!ok)throw new Error('تم إنشاء الشركة والفندق، لكن لم تظهر عضوية المالك؛ أرسل رسالة الخطأ دون إعادة إنشاء الشركة.');
+ }catch(err){message('تعذر إكمال إعداد الشركة: '+(err?.message||'خطأ غير معروف'),true)}finally{if(btn){btn.disabled=false;btn.textContent='إنشاء الشركة والفندق'}}
+}
+function install(){
+ const card=document.querySelector('.auth-card');if(!card||q('grandioSupabaseAuthPanel'))return;
+ const style=document.createElement('style');style.textContent='#authLoginPanel,#authSetupPanel{display:none!important}#grandioSupabaseAuthPanel{display:block!important}#grandioSupabaseProvisioning[hidden]{display:none!important}.grandio-cloud-note{margin:12px 0;padding:10px 12px;border:1px solid #806b38;border-radius:10px;background:#392e1d44;color:#ddcc95;font-size:11px;line-height:1.8}.grandio-cloud-sep{margin:16px 0;border:0;border-top:1px solid #29465f}';document.head.appendChild(style);
+ const panel=document.createElement('section');panel.id='grandioSupabaseAuthPanel';panel.className='auth-panel';panel.innerHTML=`<h3>الدخول الآمن عبر Supabase</h3><p class="hint">أدخل حساب المستخدم الذي أُنشئ في Supabase Auth. لا نستخدم حسابات الدخول المحلية القديمة في هذه المرحلة.</p><form id="grandioCloudLoginForm" class="auth-fields"><div class="auth-field"><label for="grandioCloudEmail">البريد الإلكتروني</label><input class="input" id="grandioCloudEmail" type="email" autocomplete="username" required></div><div class="auth-field"><label for="grandioCloudPassword">كلمة المرور</label><input class="input" id="grandioCloudPassword" type="password" autocomplete="current-password" minlength="8" required></div><div id="grandioSupabaseAuthMessage" class="auth-error" role="alert"></div><div class="form-actions"><button id="grandioCloudLoginButton" class="btn gold" type="submit">دخول سحابي</button></div></form><div class="grandio-cloud-note">لإنشاء أول حساب: Supabase Dashboard ← Authentication ← Users ← Add user. لا ترسل كلمة المرور هنا. إذا كان المشروع يطلب تأكيد البريد، أكّده قبل تسجيل الدخول.</div><div id="grandioSupabaseProvisioning" hidden><hr class="grandio-cloud-sep"><h3>إعداد الشركة الأولى</h3><p class="hint">بعد الدخول بحساب المالك، أنشئ المؤسسة والفندق التجريبي. تُنشأ عضوية المالك تلقائيًا بواسطة قاعدة البيانات.</p><form id="grandioCloudOrgForm" class="auth-fields"><div class="auth-field"><label for="grandioOrgName">اسم الشركة</label><input class="input" id="grandioOrgName" maxlength="160" required></div><div class="auth-field"><label for="grandioHotelName">اسم الفندق الأول</label><input class="input" id="grandioHotelName" maxlength="160" required></div><div class="form-actions"><button id="grandioCreateOrgButton" class="btn gold" type="submit">إنشاء الشركة والفندق</button></div></form></div><div class="grandio-cloud-note">مرحلة المصادقة فقط: بيانات الحجوزات والإيرادات والموارد البشرية ما زالت محلية، ولن يتم رفعها تلقائيًا.</div>`;
+ card.appendChild(panel);
+ q('grandioCloudLoginForm').addEventListener('submit',login);q('grandioCloudOrgForm').addEventListener('submit',createOrganization);
+ window.showAuthMode=showGate;
+ const oldLogout=window.logout;
+ window.logout=async function(){try{if(client)await client.auth.signOut()}catch(err){console.warn('Cloud sign-out error',err)}try{oldLogout?.()}catch(_){}authCurrent=null;sessionUser=null;showGate()};
+ window.lockApp=async function(){try{if(typeof saveNow==='function'&&appStarted)saveNow()}catch(_){}try{if(client)await client.auth.signOut()}catch(_){}authCurrent=null;sessionUser=null;showGate();if(q('authUserBadge'))q('authUserBadge').textContent='النظام مقفل'};
+ showGate();
+ ensureClient().then(async c=>{const {data}=await c.auth.getSession();const user=data?.session?.user;if(user){try{await afterAuth(user)}catch(err){message('تعذر تحميل صلاحيات الحساب: '+(err?.message||'راجع عضوية المستخدم في قاعدة البيانات'),true);showGate()}}}).catch(err=>message(err.message,true));
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
+})();
+
+</script>
