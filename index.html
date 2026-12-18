@@ -7254,12 +7254,12 @@ async function login(e){e.preventDefault();message('');const btn=q('grandioCloud
 async function createOrganization(e){e.preventDefault();message('');const btn=q('grandioCreateOrgButton');if(btn){btn.disabled=true;btn.textContent='جارٍ إنشاء الشركة والفندق…'}
  try{
   await ensureClient();
-  if(!sessionUser){const {data,error}=await client.auth.getUser();if(error)throw error;sessionUser=data.user}
-  if(!sessionUser)throw new Error('انتهت جلسة الدخول؛ سجّل الدخول مرة أخرى.');
+  const {data:userData,error:userError}=await client.auth.getUser();if(userError)throw userError;sessionUser=userData?.user||null;
+  const {data:sessionData}=await client.auth.getSession();if(!sessionUser||!sessionData?.session?.access_token)throw new Error('لا توجد جلسة Supabase موثقة؛ سجّل الدخول سحابيًا من جديد.');
   const orgName=q('grandioOrgName').value.trim(),hotelName=q('grandioHotelName').value.trim();
   if(orgName.length<2||hotelName.length<2)throw new Error('اكتب اسم الشركة واسم الفندق (حرفان على الأقل).');
-  if(!pendingOrganizationId){const {data,error}=await client.from('organizations').insert({name:orgName,created_by:sessionUser.id}).select('id').single();if(error)throw error;pendingOrganizationId=data.id}
-  const {error:hotelError}=await client.from('hotels').insert({organization_id:pendingOrganizationId,name:hotelName});if(hotelError)throw hotelError;
+  const {data,error}=await client.rpc('grandio_create_organization_with_hotel',{p_organization_name:orgName,p_hotel_name:hotelName});if(error)throw error;
+  if(!data?.organization_id||!data?.hotel_id)throw new Error('لم يُرجع الخادم معرّفات الشركة والفندق.');
   const ok=await resolveMembership(sessionUser);if(!ok)throw new Error('تم إنشاء الشركة والفندق، لكن لم تظهر عضوية المالك؛ أرسل رسالة الخطأ دون إعادة إنشاء الشركة.');
  }catch(err){message('تعذر إكمال إعداد الشركة: '+(err?.message||'خطأ غير معروف'),true)}finally{if(btn){btn.disabled=false;btn.textContent='إنشاء الشركة والفندق'}}
 }
