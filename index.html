@@ -7212,6 +7212,22 @@ function showGate(){const gate=q('authGate');if(gate){gate.hidden=false;gate.sty
 function message(text,error=false){const el=q('grandioSupabaseAuthMessage');if(!el)return;el.textContent=text;el.classList.toggle('auth-error',!!error);el.style.display=text?'block':'none'}
 function setupProvisioning(user){sessionUser=user;const p=q('grandioSupabaseProvisioning');if(p)p.hidden=false;const email=q('grandioCloudEmail');if(email&&user?.email)email.value=user.email;message('تم تسجيل الدخول سحابيًا، لكن الحساب غير مرتبط بشركة بعد. أنشئ الشركة والفندق الأول أدناه.');}
 function mapRole(role){return role==='owner'?'manager':role}
+function mirrorCloudCompanyAndHotel(organization,hotel){
+ if(!hotel?.id||!String(hotel.name||'').trim())throw new Error('بيانات الفندق السحابي غير مكتملة.');
+ const dbx=window.__grandioDb?.();if(!dbx||!Array.isArray(dbx.branches))throw new Error('تعذر الوصول إلى قائمة الفنادق المحلية.');
+ const hotelId=String(hotel.id),hotelName=String(hotel.name).trim(),organizationId=String(organization?.id||''),organizationName=String(organization?.name||'').trim();
+ let local=dbx.branches.find(b=>String(b.supabaseHotelId||'')===hotelId||String(b.id)===hotelId);
+ if(!local){
+  const branch={id:hotelId,name:hotelName,city:'',totalRooms:0,active:true,source:'supabase',supabaseHotelId:hotelId,supabaseOrganizationId:organizationId,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+  const ok=transact(()=>{db.branches=Array.isArray(db.branches)?db.branches:[];let existing=db.branches.find(b=>String(b.supabaseHotelId||'')===hotelId||String(b.id)===hotelId);if(existing){existing.name=hotelName;existing.supabaseHotelId=hotelId;existing.supabaseOrganizationId=organizationId;local=existing}else{db.branches.push(branch);local=branch}},{safetyReason:'ربط تعريف الفندق السحابي بالنسخة المحلية'});
+  if(!ok)throw new Error('تعذر إضافة الفندق المرتبط إلى قائمة الفنادق المحلية؛ أغلق النسخ الأخرى ثم أعد المحاولة.');
+ }
+ localStorage.setItem('GRANDIO_SUPABASE_COMPANY_CONTEXT_V1',JSON.stringify({organizationId,organizationName,hotelId,hotelName,linkedAt:new Date().toISOString()}));
+ localStorage.setItem('GRANDIO_RMS_COMPANY_SETTINGS_HOTEL_SCOPE',hotelId);
+ if(organizationName){const settingsKey='GRANDIO_RMS_COMPANY_SYSTEM_SETTINGS_V1';let settings={};try{settings=JSON.parse(localStorage.getItem(settingsKey)||'{}')||{}}catch(_){}settings.systemName=settings.systemName||'Grandio RMS';settings.companyName=organizationName;settings.tagline=settings.tagline||'إدارة وتشغيل الفنادق';settings.hotelMeta=settings.hotelMeta||{};settings.savedAt=new Date().toISOString();localStorage.setItem(settingsKey,JSON.stringify(settings));if(typeof window.applySystemBranding==='function')window.applySystemBranding()}
+ if(typeof window.renderSystemSettings==='function')window.renderSystemSettings();
+ return hotelId;
+}
 async function resolveMembership(user){
  const {data,error}=await client.from('organization_memberships').select('organization_id,hotel_id,role,active').eq('user_id',user.id).eq('active',true).limit(10);
  if(error)throw error;
@@ -7220,20 +7236,20 @@ async function resolveMembership(user){
  const role=mapRole(member.role);
  if(!['manager','supervisor','hotelManager','accountant','hr','treasury','reservations'].includes(role))throw new Error('دور المستخدم غير معروف في نسخة النظام.');
  let localBranch='*';
+ const {data:organization,error:orgError}=await client.from('organizations').select('id,name').eq('id',member.organization_id).maybeSingle();
+ if(orgError)throw orgError;
  if(member.hotel_id){
-  const {data:hotel,error:hotelError}=await client.from('hotels').select('name').eq('id',member.hotel_id).maybeSingle();
+  const {data:hotel,error:hotelError}=await client.from('hotels').select('id,name').eq('id',member.hotel_id).maybeSingle();
   if(hotelError)throw hotelError;
-  const local=(window.__grandioDb?.()?.branches||[]).find(b=>String(b.name||'').trim()===String(hotel?.name||'').trim());
-  if(local)localBranch=String(local.id);
-  else if(role!=='manager')throw new Error('حسابك مرتبط بفندق سحابي، لكن بيانات هذا الفندق لم تُربط بالنسخة المحلية بعد. سنكمل ربط بيانات الفنادق في المرحلة التالية.');
+  localBranch=mirrorCloudCompanyAndHotel(organization,hotel);
  }
  sessionUser=user;
  authCurrent={id:user.id,username:user.email||'مستخدم سحابي',role,branchId:localBranch,cloudAuth:true,organizationId:member.organization_id,hotelId:member.hotel_id||null};
  if(typeof applyRolePermissions==='function')applyRolePermissions();
  if(typeof unlockApp==='function')unlockApp();
- const badge=q('authUserBadge');if(badge)badge.textContent=(typeof authRoleName==='function'?authRoleName(role):role)+' · سحابي';
+ const badge=q('authUserBadge');if(badge)badge.textContent=(typeof authRoleName==='function'?authRoleName(role):role)+' · '+(organization?.name||'سحابي');
  if(q('authPasswordButton'))q('authPasswordButton').style.display='none';
- const note='تم الدخول عبر Supabase Auth. بيانات التشغيل ما زالت محلية في هذه المرحلة ولم تُزامَن بعد.';
+ const note='تم الدخول إلى '+(organization?.name||'الشركة')+(member.hotel_id?' · '+(window.__grandioDb?.()?.branches||[]).find(b=>String(b.id)===String(localBranch))?.name:'')+'. بيانات الحجوزات والإيرادات والموارد البشرية ما زالت محلية ولم تُزامَن.';
  if(typeof toast==='function')toast(note);
  return true;
 }
