@@ -7507,5 +7507,17 @@ hrCompanyBalanceFormListeners();window.showCompanyReservationBalanceForm=showCom
 (()=>{const logo='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjI4IiBmaWxsPSIjMTAyYjNhIi8+PHBhdGggZD0iTTY0IDIyYTQyIDQyIDAgMSAwIDQxIDUySDY3VjYxaDQ5djEyYTUyIDUyIDAgMSAxLTEzLTM2bC0xNSAxNEEzMSAzMSAwIDEgMCA5MyA4NEg2NFY2OGg1MnYxMkE1MiA1MiAwIDEgMSA2NCAxMnoiIGZpbGw9IiNkOGI1NmEiLz48dGV4dCB4PSI2NCIgeT0iMTA0IiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZiI+R1JBTkRJTzwvdGV4dD48L3N2Zz4=';window.__GRANDIO_PRINT_LOGO__=logo;const ensure=()=>{document.querySelectorAll('.print-brand,.monthly-close-print-brand').forEach(box=>{if(!box.querySelector(':scope > .grandio-print-logo')){const img=document.createElement('img');img.className='grandio-print-logo';img.src=logo;img.alt='شعار Grandio RMS';box.insertBefore(img,box.firstChild)}})};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ensure,{once:true});else ensure();window.ensureGrandioPrintLogos=ensure})();
 </script>
 <style id="grandio-system-print-logo-css">.grandio-print-logo{display:none;width:42px;height:42px;object-fit:contain;flex:none;background:#fff;border-radius:8px;padding:2px}@media print{.grandio-print-logo{display:block!important;visibility:visible!important;opacity:1!important;width:42px!important;height:42px!important;object-fit:contain!important;flex:none!important}}</style>
+<script id="grandio-hr-hotel-scope-enforcement">(()=>{
+ const locked=()=>typeof branchScopeLocked==='function'&&branchScopeLocked();
+ const hotel=()=>typeof assignedBranchScope==='function'?String(assignedBranchScope()):'';
+ const escape=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const enforce=()=>{if(!locked())return;const id=hotel();if(!id)return;try{localStorage.setItem('GRANDIO_RMS_COMPANY_HR_BRANCH_SCOPE_V1',id);localStorage.setItem('GRANDIO_RMS_COMPANY_HR_LAST_GLOBAL_SCOPE_V1',id)}catch(_){}const el=document.getElementById('hrBranchScope');if(el){const b=(Array.isArray(db?.branches)?db.branches:[]).find(x=>String(x.id)===id);el.innerHTML=b?'<option value="'+escape(b.id)+'">'+escape(b.name)+'</option>':'';el.value=b?id:'';el.disabled=true;el.setAttribute('aria-disabled','true')}};
+ if(typeof window.scope==='function'){const old=window.scope;window.scope=function(){return locked()?hotel():old.apply(this,arguments)}}
+ if(typeof window.syncHrBranchSelector==='function'){const old=window.syncHrBranchSelector;window.syncHrBranchSelector=function(){if(locked()){enforce();return}return old.apply(this,arguments)}}
+ if(typeof window.setHrBranchScope==='function'){const old=window.setHrBranchScope;window.setHrBranchScope=function(v){if(locked()){enforce();if(typeof render==='function')render();return}return old.apply(this,arguments)}}
+ if(typeof window.setActiveBranchScope==='function'){const old=window.setActiveBranchScope;window.setActiveBranchScope=function(v){const r=old.apply(this,arguments);enforce();return r}}
+ if(typeof window.unlockApp==='function'){const old=window.unlockApp;window.unlockApp=function(){const r=old.apply(this,arguments);enforce();return r}}
+ document.addEventListener('DOMContentLoaded',enforce);setTimeout(enforce,0);setInterval(enforce,700);
+})();</script>
 </body>
 </html>
