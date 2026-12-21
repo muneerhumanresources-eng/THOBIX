@@ -1068,6 +1068,45 @@ body.grandio-dashboard-appearance .sidebar .side-caption{font-size:calc(var(--gr
 @media(max-width:380px){:root{--mobile-dock-height:66px}.grandio-dock-item{font-size:8px}.grandio-dock-icon{font-size:18px}.grandio-more-sheet{padding-right:11px;padding-left:11px}}
 @media(prefers-reduced-motion:reduce){.grandio-more-sheet{animation:none!important}}
 </style>
+<style id="grandio-mobile-readability">
+@media(max-width:700px){
+ :root{--text:#f8fbff;--muted:#c4d4e2;--line:#4b6780;--gold2:#ffe18b;--cyan:#8aeafa;--mobile-dock-height:72px;color-scheme:dark}
+ body{font-size:16px!important;line-height:1.55;color:#f8fbff}
+ body.grandio-device-banner-active{padding-top:calc(62px + env(safe-area-inset-top))!important}
+ .topbar{top:env(safe-area-inset-top);border-color:#617e96;background:rgba(9,25,42,.985)}
+ body.grandio-device-banner-active .topbar{top:calc(62px + env(safe-area-inset-top))}
+ .brand h1{font-size:18px;line-height:1.4;color:#ffe18b}.brand p{font-size:12px;color:#d1dfeb;line-height:1.5}
+ .auth-user-badge{font-size:12px;color:#fff;border-color:#66839b;background:#0b2035}
+ .btn,.grandio-more-content .nav-btn{font-size:14px;line-height:1.4}
+ .hero h2{font-size:21px;line-height:1.45;color:#ffe18b}.hero p{font-size:14px;line-height:1.75;color:#e0eaf2}.eyebrow{font-size:12px;color:#9aedf5;letter-spacing:.35px}
+ .section-head h3,.panel h3{font-size:17px;line-height:1.5;color:#ffe18b}
+ .field label,.filters label{font-size:13px!important;line-height:1.5;color:#e1ebf3}
+ .hint,.data-note,.summary-line,.quick-card small{font-size:13px!important;line-height:1.75;color:#d2e0eb}
+ .kpi{border-color:#476882;background:linear-gradient(145deg,#1a3b58,#0d2136)}.kpi small{font-size:12px;line-height:1.55;color:#e1ebf3}.kpi strong{font-size:20px;color:#9aedf5}
+ .input,select,textarea{min-height:46px!important;padding:11px 12px!important;border-color:#628099!important;background:#06182a!important;color:#fff!important;font-size:16px!important;line-height:1.45}
+ .input::placeholder,textarea::placeholder{color:#bacbda!important;opacity:1}
+ .btn,.form-actions .btn,.hero-actions .btn{min-height:46px;padding:10px 12px;font-size:14px;border-color:#64819a}
+ .table-wrap{border-color:#52718b;scrollbar-color:#e1bd61 #19344c;scrollbar-width:thin}
+ table{font-size:13px}th{font-size:12px;color:#ffe18b}td{font-size:13px;color:#f4f8fb}th,td{padding:11px 9px}
+ .badge{font-size:11px;color:#b6f4fb;border-color:#5eb9c9}
+ .grandio-dock-item{min-height:54px;font-size:10px;color:#e1eaf2}.grandio-dock-icon{font-size:21px;color:#b9d8e8}.grandio-dock-item.active{color:#fff0b8;border-color:#e2bd5b77;background:linear-gradient(145deg,#e2bd5b28,#d8b56a0e)}
+ .grandio-more-sheet{background:#091b2e;border-color:#65809a}.grandio-more-head{background:#102a43;border-bottom-color:#526d85}.grandio-more-title b{font-size:18px;color:#ffe18b}.grandio-more-title small{font-size:12px;color:#d2dfeb}.grandio-more-content .nav-group-label{font-size:12px;color:#ffe18b}.grandio-more-content .nav-btn{min-height:50px!important;font-size:14px!important;color:#f6f9fc!important;border-color:#496781;background:#102940}.grandio-more-content .nav-btn.active{color:#142238!important;background:#f0cb6a}
+ .grandio-more-close{min-width:44px;min-height:44px;font-size:24px;border-color:#748da1;color:#fff}
+ .toast{font-size:14px;line-height:1.55;background:#0b2840;border-color:#80adbf;color:#fff}
+ #grandioDeviceApprovalBanner{min-height:62px!important;height:auto!important;gap:8px!important;padding:calc(6px + env(safe-area-inset-top)) 9px 6px!important;align-items:center!important;overflow:visible!important}
+ #grandioDeviceApprovalBanner .grandio-device-icon{width:30px!important;height:30px!important;flex:0 0 30px!important;font-size:17px!important}
+ #grandioDeviceApprovalBanner .grandio-device-copy{flex:1 1 auto!important;min-width:0!important;overflow:visible!important}
+ #grandioDeviceApprovalBanner .grandio-device-title{font-size:12px!important;line-height:1.4!important;white-space:normal!important;letter-spacing:0!important}
+ #grandioDeviceApprovalBanner .grandio-device-ticker{display:none!important}
+ #grandioDeviceApprovalBanner .grandio-device-state{display:none!important}
+ #grandioDeviceApprovalBanner .grandio-device-request-btn{min-height:44px!important;max-width:112px;white-space:normal!important;font-size:12px!important;line-height:1.25!important;padding:7px 9px!important;text-align:center}
+ body.grandio-device-banner-active .topbar{top:calc(62px + env(safe-area-inset-top))!important}
+ .modal-backdrop,.auth-admin-modal{padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom))}
+ .modal,.auth-admin-card{font-size:14px;line-height:1.6}
+ button,.btn,.nav-btn,select{touch-action:manipulation}
+}
+@media(max-width:380px){:root{--mobile-dock-height:70px}.grandio-dock-item{font-size:9px}.grandio-more-content .nav-btn{font-size:13px!important}}
+</style>
 </head>
 <body>
 <div class="shell">
