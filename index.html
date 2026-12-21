@@ -7778,5 +7778,13 @@ window.grandioOpenUserAdmin=open;
 body.grandio-device-banner-active { padding-top:0 !important; }
 body.grandio-device-banner-active .topbar { top:0 !important; }
 </style>
+
+<style id="grandio-channel-table-light-cyan">
+/* تهدئة لون صفوف تقرير الإيرادات إلى سماوي فاتح مع الاحتفاظ بتمييز الإجمالي. */
+#channelReport .channel-report-table tbody tr:not(.channel-total) td { background:#e8f7fb !important; color:#17364a !important; }
+#channelReport .channel-report-table tbody tr:not(.channel-total):nth-child(even) td { background:#dff3f8 !important; }
+#channelReport .channel-report-table tbody tr:not(.channel-total):hover td { background:#d2edf4 !important; }
+#channelReport .channel-report-table tbody tr.channel-total td { background:#f2e7c3 !important; color:#614b1d !important; }
+</style>
 </body>
 </html>
