@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#071528">
 <title>Grandio | التقارير المالية وإدارة الفنادق</title>
 <style>
@@ -1024,6 +1024,49 @@ body.grandio-dashboard-appearance .sidebar .side-caption{font-size:calc(var(--gr
  button,.btn,.nav-btn,select{touch-action:manipulation}.footer{padding:13px 4px}
 }
 @media(max-width:380px){.shell{padding:6px}.topbar{padding:9px}.brand h1{font-size:15px}.top-actions{grid-template-columns:1fr 1fr}.top-actions .btn{font-size:10px}.hero-actions{grid-template-columns:1fr}.kpi{padding:8px}.kpi strong{font-size:16px}.nav-btn{padding:7px 8px;font-size:10px}}
+</style>
+<style id="grandio-app-mobile-polish">
+:root{--mobile-dock-height:70px}
+#grandioMobileDock,#grandioMoreBackdrop{display:none}
+@media(max-width:700px){
+ body{padding-bottom:calc(var(--mobile-dock-height) + env(safe-area-inset-bottom) + 14px)}
+ .shell{padding:7px 7px 12px}
+ .topbar{position:sticky;top:env(safe-area-inset-top);z-index:90;backdrop-filter:blur(16px);background:linear-gradient(120deg,rgba(16,42,67,.97),rgba(9,23,40,.97));box-shadow:0 8px 28px #0005}
+ .sidebar{display:none!important}
+ .brand-mark{width:42px;height:42px;border-radius:13px}.brand-logo{width:36px;height:36px}
+ .top-actions{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+ .auth-user-badge{display:flex;align-items:center;justify-content:center;min-height:40px;white-space:normal;text-align:center;line-height:1.35}
+ .hero{position:relative;overflow:hidden;border-radius:17px;background:radial-gradient(circle at 100% 0%,#254c69,#10253b 65%,#0b1b2c);box-shadow:0 13px 30px #0004}
+ .hero:after{content:"";position:absolute;left:-28px;bottom:-54px;width:125px;height:125px;border:1px solid #d8b56a33;border-radius:50%;box-shadow:0 0 0 14px #d8b56a0d,0 0 0 29px #d8b56a08;pointer-events:none}
+ .hero-actions{position:relative;z-index:1}.hero-actions .btn{border-radius:12px;min-height:44px}
+ .panel{border-radius:15px;background:linear-gradient(150deg,#0e2238f5,#091827f5);box-shadow:0 10px 24px #0003}
+ .kpi{position:relative;overflow:hidden;border-color:#34536d;background:linear-gradient(145deg,#173651,#0b1b2d);box-shadow:inset 0 1px #ffffff08}
+ .kpi:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7}
+ .main{padding-bottom:4px}
+ #grandioMobileDock{position:fixed;z-index:500;right:0;bottom:0;left:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:7px 7px calc(7px + env(safe-area-inset-bottom));border-top:1px solid #53718b88;background:linear-gradient(180deg,rgba(12,30,49,.94),rgba(5,15,27,.985));box-shadow:0 -12px 32px #0006;backdrop-filter:blur(18px)}
+ .grandio-dock-item{position:relative;display:grid;place-items:center;align-content:center;gap:3px;min-width:0;min-height:51px;padding:5px 2px 4px;border:1px solid transparent;border-radius:13px;background:transparent;color:#b3c4d2;font-family:inherit;font-size:9px;line-height:1.15;cursor:pointer;touch-action:manipulation}
+ .grandio-dock-icon{display:grid;place-items:center;width:25px;height:23px;color:#9db8cb;font-size:20px;line-height:1}
+ .grandio-dock-item.active{border-color:#d8b56a44;background:linear-gradient(145deg,#c49a4b22,#d8b56a0b);color:#f5dc91;font-weight:700}
+ .grandio-dock-item.active .grandio-dock-icon{color:#f3d57e;filter:drop-shadow(0 0 5px #e8bd5b55)}
+ .grandio-dock-item.active:before{content:"";position:absolute;top:-7px;left:calc(50% - 12px);width:24px;height:2px;border-radius:5px;background:#edca73;box-shadow:0 0 10px #edca73}
+ #grandioMoreBackdrop{position:fixed;z-index:700;inset:0;display:none;align-items:flex-end;padding:0;background:#02081299;backdrop-filter:blur(5px)}
+ #grandioMoreBackdrop.open{display:flex}
+ .grandio-more-sheet{display:flex;flex-direction:column;width:100%;max-height:min(82dvh,760px);padding:0 14px calc(16px + env(safe-area-inset-bottom));border:1px solid #496982;border-bottom:0;border-radius:22px 22px 0 0;background:linear-gradient(160deg,#102a43,#071525 88%);box-shadow:0 -18px 60px #0008;animation:grandioSheetUp .22s ease-out both}
+ @keyframes grandioSheetUp{from{transform:translateY(20px);opacity:.5}to{transform:none;opacity:1}}
+ .grandio-more-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 2px 13px;border-bottom:1px solid #29465f;background:#102a43;z-index:1}
+ .grandio-more-title{display:grid;gap:3px}.grandio-more-title b{color:#f2d681;font-size:16px}.grandio-more-title small{color:#91a9bc;font-size:10px}
+ .grandio-more-close{width:40px;height:40px;border:1px solid #476984;border-radius:12px;background:#132d45;color:#fff;font-size:22px;cursor:pointer}
+ .grandio-more-content{overflow:auto;padding:9px 0 16px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+ .grandio-more-content .nav-group-label{margin:12px 2px 5px;padding:4px 2px;color:#e1c66f;font-size:10px;font-weight:700;border-bottom:1px solid #29465f}
+ .grandio-more-content .nav-btn{display:flex!important;flex:0 0 100%!important;width:100%!important;min-width:100%;min-height:46px;margin:3px 0;padding:9px 10px;border:1px solid #29465f;border-radius:12px;background:#0c2034;color:#d7e3ed;font-size:12px;text-align:right;justify-content:flex-start}
+ .grandio-more-content .nav-btn.active{background:linear-gradient(110deg,#b88732,#e9c767);color:#142238;border-color:transparent}
+ .grandio-more-content .nav-btn span{flex:0 0 24px;width:24px}
+ .grandio-more-content .sidebar-note,.grandio-more-content .side-caption{display:none!important}
+ .grandio-more-content [id]{ }
+ .toast{bottom:calc(var(--mobile-dock-height) + env(safe-area-inset-bottom) + 14px);max-width:calc(100vw - 22px);line-height:1.5}
+}
+@media(max-width:380px){:root{--mobile-dock-height:66px}.grandio-dock-item{font-size:8px}.grandio-dock-icon{font-size:18px}.grandio-more-sheet{padding-right:11px;padding-left:11px}}
+@media(prefers-reduced-motion:reduce){.grandio-more-sheet{animation:none!important}}
 </style>
 </head>
 <body>
@@ -7544,6 +7587,38 @@ hrCompanyBalanceFormListeners();window.showCompanyReservationBalanceForm=showCom
  if(typeof window.setActiveBranchScope==='function'){const old=window.setActiveBranchScope;window.setActiveBranchScope=function(v){const r=old.apply(this,arguments);enforce();return r}}
  if(typeof window.unlockApp==='function'){const old=window.unlockApp;window.unlockApp=function(){const r=old.apply(this,arguments);enforce();return r}}
  document.addEventListener('DOMContentLoaded',enforce);setTimeout(enforce,0);setInterval(enforce,700);
-})();</script>
+})();</script><script id="grandio-mobile-app-navigation">
+(()=>{
+ const mq=window.matchMedia('(max-width:700px)'),sidebar=document.querySelector('.sidebar');if(!sidebar)return;
+ const sourceButtons=[...sidebar.querySelectorAll('.nav-btn')];
+ const findSource=name=>sourceButtons.find(b=>b.dataset.view===name);
+ const dock=document.createElement('nav');dock.id='grandioMobileDock';dock.setAttribute('aria-label','التنقل الرئيسي');
+ const backdrop=document.createElement('div');backdrop.id='grandioMoreBackdrop';backdrop.setAttribute('role','presentation');
+ backdrop.innerHTML='<section class="grandio-more-sheet" role="dialog" aria-modal="true" aria-labelledby="grandioMoreHeading"><header class="grandio-more-head"><div class="grandio-more-title"><b id="grandioMoreHeading">كل أقسام النظام</b><small>اختر القسم الذي تريد فتحه</small></div><button class="grandio-more-close" type="button" aria-label="إغلاق القائمة">×</button></header><div class="grandio-more-content"></div></section>';
+ const content=backdrop.querySelector('.grandio-more-content');
+ [...sidebar.children].forEach(el=>{
+   if(el.classList.contains('nav-group-label')){const label=document.createElement('div');label.className='nav-group-label';label.textContent=el.textContent.trim();content.appendChild(label)}
+   else if(el.classList.contains('nav-btn')){const copy=el.cloneNode(true);copy.removeAttribute('id');copy.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));copy.setAttribute('aria-label',el.textContent.trim());content.appendChild(copy)}
+ });
+ const tabs=[['dashboard','⌂','الرئيسية'],['dailyEntry','＋','تسجيل اليوم'],['hotelReservations','▤','الحجوزات'],['revenues','◈','الإيرادات']];
+ const tabButtons=[];
+ tabs.forEach(([view,icon,label])=>{const source=findSource(view);if(!source)return;const b=document.createElement('button');b.type='button';b.className='grandio-dock-item';b.dataset.view=view;b.setAttribute('aria-label',label);b.innerHTML='<span class="grandio-dock-icon" aria-hidden="true">'+icon+'</span><span>'+label+'</span>';b.addEventListener('click',()=>source.click());dock.appendChild(b);tabButtons.push(b)});
+ const more=document.createElement('button');more.type='button';more.className='grandio-dock-item';more.setAttribute('aria-label','المزيد من أقسام النظام');more.setAttribute('aria-expanded','false');more.innerHTML='<span class="grandio-dock-icon" aria-hidden="true">☷</span><span>المزيد</span>';dock.appendChild(more);
+ const close=()=>{backdrop.classList.remove('open');more.setAttribute('aria-expanded','false');document.body.style.overflow=''};
+ const open=()=>{backdrop.classList.add('open');more.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';backdrop.querySelector('.grandio-more-close').focus()};
+ more.addEventListener('click',()=>backdrop.classList.contains('open')?close():open());
+ backdrop.querySelector('.grandio-more-close').addEventListener('click',close);
+ backdrop.addEventListener('click',e=>{if(e.target===backdrop)close()});
+ backdrop.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>setTimeout(close,80)));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ const update=name=>{const current=name||document.querySelector('.view.active')?.id||'dashboard';let primary=false;tabButtons.forEach(b=>{const on=b.dataset.view===current;b.classList.toggle('active',on);if(on)primary=true});more.classList.toggle('active',!primary);backdrop.querySelectorAll('.nav-btn').forEach(b=>{const on=b.dataset.view===current;b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})};
+ document.body.append(dock,backdrop);
+ const originalShow=window.showView;if(typeof originalShow==='function')window.showView=function(name,...args){const result=originalShow.call(this,name,...args);update(name);if(mq.matches)close();return result};
+ sidebar.addEventListener('click',e=>{const b=e.target.closest('.nav-btn');if(b)update(b.dataset.view)});
+ document.querySelectorAll('.view').forEach(v=>new MutationObserver(()=>{if(v.classList.contains('active'))update(v.id)}).observe(v,{attributes:true,attributeFilter:['class']}));
+ update();
+})();
+</script>
+
 </body>
 </html>
