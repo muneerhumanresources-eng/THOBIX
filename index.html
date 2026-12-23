@@ -8139,6 +8139,25 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   .shell{width:auto!important;max-width:none!important;margin:0!important;padding:0!important}
   body{padding-bottom:0!important;overflow:visible!important}
 }
+@media (max-width:700px) {
+  :root{--mobile-dock-height:72px}
+  body{padding-bottom:calc(var(--mobile-dock-height) + env(safe-area-inset-bottom,0px) + 14px)!important}
+  .shell{padding:calc(8px + env(safe-area-inset-top,0px)) 8px 12px!important}
+  #grandioMobileDock{top:auto!important;right:0!important;bottom:0!important;left:0!important;width:auto!important;height:auto!important;max-height:none!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-auto-flow:row;align-items:stretch!important;justify-content:stretch!important;gap:4px!important;overflow:visible!important;padding:7px 8px calc(7px + env(safe-area-inset-bottom,0px))!important;border:1px solid #53718b88!important;border-bottom:0!important;border-radius:18px 18px 0 0!important;background:linear-gradient(180deg,rgba(12,30,49,.97),rgba(5,15,27,.99))!important;box-shadow:0 -12px 30px #0006!important;backdrop-filter:blur(18px)}
+  #grandioMobileDock .grandio-dock-item{position:relative;display:grid!important;grid-template-rows:24px auto;place-items:center;align-content:center;gap:3px;min-width:0!important;min-height:58px!important;padding:6px 3px 7px!important;border:1px solid transparent;border-radius:13px!important;font-size:11px;line-height:1.2;white-space:normal;overflow-wrap:anywhere;text-align:center}
+  #grandioMobileDock .grandio-dock-icon{width:25px;height:23px;font-size:21px}
+  #grandioMobileDock .grandio-dock-item.active:before{top:4px;right:auto;bottom:auto;left:calc(50% - 12px);width:24px;height:2px}
+  #grandioMoreBackdrop{z-index:1300}
+}
+@media (max-width:390px) {
+  #grandioMobileDock .grandio-dock-item{min-height:56px!important;padding-right:2px!important;padding-left:2px!important;font-size:10px}
+  #grandioMobileDock .grandio-dock-icon{font-size:20px}
+}
+@media print {
+  #grandioMobileDock,#grandioMoreBackdrop{display:none!important}
+  body{padding-bottom:0!important;overflow:visible!important}
+  .shell{padding:0!important}
+}
 </style>
 
 </body>
