@@ -8306,13 +8306,13 @@ window.editShopReceiptFromRevenue=(rawReceiptId,rawRevenueId)=>{
  const branchName=id=>(db.branches||[]).find(b=>String(b.id)===String(id))?.name||'غير محدد';
 	 const canWrite=()=>['superadmin','manager','accountant','hotelManager'].includes(authCurrent?.role);
 	 const canPost=()=>['superadmin','manager','accountant'].includes(authCurrent?.role);
-	 const canPay=()=>['superadmin','manager','accountant'].includes(authCurrent?.role);
-	 const canDelete=()=>['superadmin','manager'].includes(authCurrent?.role);
-	 const rounded=x=>Math.round((Number(x)||0)*100)/100;
- const fmtMoney=x=>typeof fmt==='function'?fmt(x):new Intl.NumberFormat('ar-SA',{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(x)||0)+' ر.س';
- const statusLabel=s=>({draft:'مسودة',reviewed:'تمت المراجعة',posted:'مرحّل للتقارير'})[s]||'مسودة';
- const paymentState=r=>r?.paidAt||r?.paymentStatus==='paid'?'paid':!r?.dueDate?'no_due':String(r.dueDate)<today()?'overdue':'current';
- const paymentLabel=s=>({paid:'مسددة',current:'حالية',overdue:'متأخرة',no_due:'تحديد الاستحقاق'})[s]||'غير محددة';
+		 const canPay=()=>['superadmin','manager','accountant'].includes(authCurrent?.role);
+		 const canDelete=()=>['superadmin','manager'].includes(authCurrent?.role);
+		 const rounded=x=>Math.round((Number(x)||0)*100)/100;
+	 const fmtMoney=x=>new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:true}).format(Number(x)||0)+' ر.س';
+	 const statusLabel=s=>({draft:'مسودة',reviewed:'تمت المراجعة',posted:'مرحّل للتقارير'})[s]||'مسودة';
+	 const paymentState=r=>r?.paidAt||r?.paymentStatus==='paid'?'paid':!r?.dueDate?'no_due':String(r.dueDate)<today()?'overdue':'current';
+	 const paymentLabel=s=>({paid:'مسددة',current:'حالية',overdue:'متأخرة',no_due:'تحديد الاستحقاق'})[s]||'غير محددة';
  const latinDigits=s=>String(s??'').replace(/[٠-٩۰-۹]/g,d=>({'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','۹':'9','۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8'}[d]));
  const normalizeNo=s=>latinDigits(String(s||'').trim()).replace(/\s+/g,' ').toLocaleLowerCase('en-US');
  let bound=false,paymentFilter='*',selectedInvoiceId='';
@@ -8922,6 +8922,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 #bookingComReportArea .booking-report-table tbody tr td small{color:#31566b!important}
 #bookingComReportArea .booking-report-table tbody tr td .report-net,
 #bookingComReportArea .booking-report-table tbody tr td strong{color:#075e63!important;font-weight:800}
+/* عرض الكشف كاملًا داخل مساحة المحتوى ومنع التحريك الأفقي */
+#bookingComReportArea,#bookingReportHotelWrap,#bookingReportHotelWrap .booking-report-table-wrap{width:100%!important;max-width:none!important;min-width:0!important;overflow:visible!important}
+#bookingReportHotelWrap .booking-report-hotel-table{width:100%!important;min-width:0!important;table-layout:fixed!important}
+#bookingReportHotelWrap .booking-report-hotel-table th,
+#bookingReportHotelWrap .booking-report-hotel-table td{min-width:0!important;white-space:normal!important;overflow-wrap:anywhere;word-break:normal;padding:9px 5px!important;font-size:clamp(9px,.78vw,12px)!important;line-height:1.45!important}
+#bookingReportHotelWrap .booking-report-hotel-table th:first-child,
+#bookingReportHotelWrap .booking-report-hotel-table td:first-child{width:13%!important;min-width:0!important}
+#bookingReportHotelWrap .booking-report-hotel-table th:last-child,
+#bookingReportHotelWrap .booking-report-hotel-table td:last-child{width:12%!important;min-width:0!important}
+#bookingReportHotelWrap .booking-report-hotel-table .booking-report-branch-amount{min-width:0!important}
+#bookingReportHotelWrap .booking-report-hotel-table .booking-report-branch-amount strong{font-size:clamp(9px,.75vw,12px)!important;line-height:1.4!important;overflow-wrap:anywhere}
+#bookingReportHotelWrap .booking-report-hotel-table .booking-report-branch-amount small{font-size:clamp(8px,.62vw,10px)!important;line-height:1.35!important;max-width:none!important;overflow-wrap:anywhere}
 @media print{
  body.booking-com-report-printing #bookingComReportArea{font-family:Arial,Tahoma,sans-serif!important;font-size:10pt!important;line-height:1.45!important}
  body.booking-com-report-printing #bookingComReportArea .booking-report-heading h3{font-size:20pt!important;line-height:1.25!important}
