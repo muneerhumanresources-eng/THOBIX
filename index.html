@@ -8371,13 +8371,17 @@ window.editShopReceiptFromRevenue=(rawReceiptId,rawRevenueId)=>{
   button.addEventListener('click',event=>{
    event.preventDefault();event.stopImmediatePropagation();
    if(typeof window.renderBookingComInvoiceReport==='function')window.renderBookingComInvoiceReport();
-   const body=document.body;let hadBlur=false,cleaned=false,fallback;
-   const cleanup=()=>{if(cleaned)return;cleaned=true;clearTimeout(fallback);body.classList.remove('booking-com-report-printing');window.removeEventListener('afterprint',cleanup);window.removeEventListener('blur',onBlur);window.removeEventListener('focus',onFocus)};
+   const body=document.body,area=document.getElementById('bookingComReportArea');if(!area)return;
+   const originalId=area.id,printCopy=area.cloneNode(true);let hadBlur=false,cleaned=false,fallback;
+   printCopy.id=originalId;printCopy.removeAttribute('hidden');printCopy.setAttribute('data-booking-print-clone','1');
+   printCopy.style.cssText='display:none;position:static!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;width:100%!important;max-width:none!important;min-width:0!important;height:auto!important;max-height:none!important;margin:0!important;padding:0!important;overflow:visible!important;background:#fff!important';
+   area.id='bookingComReportAreaPrintOriginal';body.appendChild(printCopy);
+   const cleanup=()=>{if(cleaned)return;cleaned=true;clearTimeout(fallback);body.classList.remove('booking-com-report-printing');printCopy.remove();area.id=originalId;window.removeEventListener('afterprint',cleanup);window.removeEventListener('blur',onBlur);window.removeEventListener('focus',onFocus)};
    const onBlur=()=>{hadBlur=true};
    const onFocus=()=>{if(hadBlur)cleanup()};
    window.addEventListener('afterprint',cleanup);window.addEventListener('blur',onBlur);window.addEventListener('focus',onFocus);
    body.classList.add('booking-com-report-printing');
-   const area=document.getElementById('bookingComReportArea');if(area)void area.offsetHeight;
+   void printCopy.offsetHeight;
    fallback=setTimeout(cleanup,120000);
    try{window.print()}catch(error){cleanup();console.error('تعذر فتح معاينة طباعة تقرير Booking',error)}
   },true);
