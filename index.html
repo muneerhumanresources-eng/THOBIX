@@ -8910,6 +8910,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .booking-report-filters label{font-size:13px;font-weight:700}.booking-report-filters .input{min-height:44px;padding:10px 12px;font-size:14px;line-height:1.4}
 .booking-report-meta{font-size:14px;line-height:1.7}.booking-report-kpi{padding:15px}.booking-report-kpi small{font-size:12px;line-height:1.5}.booking-report-kpi strong{font-size:17px;line-height:1.5}
 .booking-report-table{font-size:13px}.booking-report-table th{padding:13px 10px;font-size:13px;line-height:1.5}.booking-report-table td{padding:12px 10px;font-size:13px;line-height:1.6}.booking-report-hotel-table{min-width:1250px}.booking-report-hotel-table th{white-space:normal;min-width:112px}.booking-report-hotel-table th:first-child,.booking-report-hotel-table td:first-child{min-width:180px}.booking-report-hotel-name{font-size:15px}.booking-report-branch-name{font-size:13.5px}.booking-report-branch-amount{min-width:155px}.booking-report-branch-amount strong{display:block;font-size:14px;line-height:1.55}.booking-report-branch-amount small{max-width:220px;font-size:10.5px;line-height:1.55}.booking-report-subtotal-cell{font-size:14px}
+/* خلفية سماوية ثابتة لصفوف تقرير Booking؛ لا تمييز أحمر عند مرور المؤشر أو التركيز */
+#bookingComReportArea .booking-report-table tbody tr,
+#bookingComReportArea .booking-report-table tbody tr:nth-child(even),
+#bookingComReportArea .booking-report-table tbody tr:hover,
+#bookingComReportArea .booking-report-table tbody tr:focus-within,
+#bookingComReportArea .booking-report-table tbody tr td,
+#bookingComReportArea .booking-report-table tbody tr:hover td{background-color:#e5f5fa!important;color:#17384d!important;transition:none!important}
+#bookingComReportArea .booking-report-table tbody tr .booking-report-hotel-name,
+#bookingComReportArea .booking-report-table tbody tr .booking-report-subtotal-cell{background-color:#e5f5fa!important;color:#17384d!important}
+#bookingComReportArea .booking-report-table tbody tr td small{color:#31566b!important}
+#bookingComReportArea .booking-report-table tbody tr td .report-net,
+#bookingComReportArea .booking-report-table tbody tr td strong{color:#075e63!important;font-weight:800}
 @media print{
  body.booking-com-report-printing #bookingComReportArea{font-family:Arial,Tahoma,sans-serif!important;font-size:10pt!important;line-height:1.45!important}
  body.booking-com-report-printing #bookingComReportArea .booking-report-heading h3{font-size:20pt!important;line-height:1.25!important}
