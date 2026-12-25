@@ -1245,6 +1245,136 @@ body.grandio-dashboard-appearance .sidebar .side-caption{font-size:calc(var(--gr
 @media(max-width:900px){.booking-com-search-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.booking-hotel-detail-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.booking-com-search-grid{grid-template-columns:1fr}.booking-com-search-grid .booking-search-wide{grid-column:auto}.booking-hotel-detail-modal{padding:7px}.booking-hotel-detail-dialog{max-height:94vh;padding:14px;border-radius:15px}.booking-hotel-detail-kpis{gap:6px}.booking-hotel-detail-kpi{padding:9px}.booking-hotel-detail-kpi strong{font-size:13px}.booking-hotel-detail-head h3{font-size:17px}}
 </style>
+<style id="booking-com-luxury-light-theme">
+#bookingComInvoices{--booking-ink:#17324b;--booking-muted:#718294;--booking-line:#dce4e8;--booking-paper:#fff;--booking-canvas:#f4f6f5;padding:clamp(12px,1.4vw,22px);border:1px solid #dce3e6;border-radius:22px;background:linear-gradient(145deg,#fbfcfb 0%,#f1f4f3 58%,#f7f7f3 100%);color:var(--booking-ink);box-shadow:0 18px 55px #04101d20}
+#bookingComInvoices>.hero{position:relative;overflow:hidden;padding:24px 26px;border:1px solid #d7dee2;border-radius:18px;background:linear-gradient(110deg,#fff 0%,#f6f7f4 68%,#f0f5f3 100%);box-shadow:0 10px 28px #19334a10;color:var(--booking-ink)}
+#bookingComInvoices>.hero:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#c2a15a 0%,#e2d4aa 46%,#78b9b2 100%)}
+#bookingComInvoices>.hero .eyebrow{color:#668d91;font-weight:800;letter-spacing:.13em}
+#bookingComInvoices>.hero h2{color:#17324b;font-size:clamp(20px,2vw,27px);letter-spacing:-.02em}
+#bookingComInvoices>.hero p{color:#687b8a;max-width:760px;font-size:12px}
+#bookingComInvoices .booking-com-flow{color:#687b8a}
+#bookingComInvoices .booking-com-flow b{color:#856d35}
+#bookingComInvoices .booking-com-flow span:nth-child(even){color:#8aaca9}
+#bookingComInvoices .hero-actions .btn:not(.gold){border-color:#d5dfe2;background:#fff;color:#28465d}
+#bookingComInvoices .hero-actions .btn.gold{border-color:#bd9a4d;background:linear-gradient(135deg,#b99143,#e1c77f);color:#172d41;box-shadow:0 5px 14px #b9914328}
+#bookingComInvoices .panel{border-color:#d9e1e5;background:#fff;color:#203b53;box-shadow:0 8px 24px #1029420c}
+#bookingComInvoices .panel h3{color:#203b53}
+#bookingComInvoices .panel .hint{color:#758696}
+#bookingComInvoices .booking-pages-panel{position:relative;overflow:hidden;padding:17px 18px;border-radius:16px}
+#bookingComInvoices .booking-pages-panel:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,#d1b76e,#91c4bf)}
+#bookingComInvoices .booking-page-form{border-color:#e0e6e8;background:#f7f9f8}
+#bookingComInvoices .booking-page-form .field label,#bookingComInvoices .booking-com-form .field label{color:#4d6375}
+#bookingComInvoices .booking-page-form .input,#bookingComInvoices .booking-com-form .input{border-color:#d7e0e4;background:#fff;color:#17324b}
+#bookingComInvoices .booking-page-form .input:focus,#bookingComInvoices .booking-com-form .input:focus{border-color:#81aaa9;box-shadow:0 0 0 3px #84b7b21f}
+#bookingComInvoices .booking-pages-list{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+#bookingComInvoices .booking-page-card{border-color:#e0e5e8;background:linear-gradient(140deg,#fff,#f6f8f7);box-shadow:0 4px 13px #19334a09}
+#bookingComInvoices .booking-page-card strong{color:#24425b}
+#bookingComInvoices .booking-page-card small,#bookingComInvoices .booking-page-legacy{color:#738495}
+#bookingComInvoices .booking-com-hotel-cards{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:11px;margin:14px 0}
+#bookingComInvoices .booking-com-hotel-card{position:relative;overflow:hidden;padding:16px 15px;border-color:#dbe2e5;border-radius:15px;background:linear-gradient(145deg,#fff,#f4f7f6);color:#24425b;box-shadow:0 5px 16px #18344a0a;transition:transform .18s,border-color .18s,box-shadow .18s}
+#bookingComInvoices .booking-com-hotel-card:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,#d5bc79,#94c8c1);opacity:.8}
+#bookingComInvoices .booking-com-hotel-card:hover{transform:translateY(-2px);border-color:#a9c3c1;box-shadow:0 10px 22px #18344a15}
+#bookingComInvoices .booking-com-hotel-card.selected{border-color:#b89a55;background:linear-gradient(145deg,#fffdf7,#f5f4ed);box-shadow:inset 0 0 0 1px #c9ad6755,0 8px 20px #18344a12}
+#bookingComInvoices .booking-com-hotel-card strong{color:#203d56;font-size:13px}
+#bookingComInvoices .booking-com-hotel-card small{color:#778896}
+#bookingComInvoices .booking-com-hotel-card b{color:#548d8d;font-size:14px}
+#bookingComInvoices .booking-com-hotel-card .booking-hotel-open-hint{color:#648f91}
+#bookingComInvoices .booking-payment-dashboard{border-color:#d8e1e4;background:radial-gradient(ellipse at 100% 0,#e8f1ef 0,transparent 48%),linear-gradient(145deg,#fff,#f4f7f5);box-shadow:0 10px 27px #1029420e}
+#bookingComInvoices .booking-payment-dashboard:before{height:3px;background:linear-gradient(90deg,#c4a253,#dfd2a9,#78b9b2)}
+#bookingComInvoices .booking-payment-head h3{color:#1d3a53}
+#bookingComInvoices .booking-payment-head p{color:#718292}
+#bookingComInvoices .booking-payment-eyebrow{color:#598d8d}
+#bookingComInvoices .booking-payment-live{color:#728594}
+#bookingComInvoices .booking-payment-live i{background:#5c9f85;box-shadow:0 0 8px #5c9f8540}
+#bookingComInvoices .booking-payment-card{min-height:112px;border-color:#e0e6e8;background:linear-gradient(145deg,#fff,#f8faf9);color:#234158;box-shadow:0 4px 12px #18344a08}
+#bookingComInvoices .booking-payment-card:hover{border-color:#a8c5c3;box-shadow:0 8px 18px #18344a13}
+#bookingComInvoices .booking-payment-card.active{border-color:#c0a45a;background:linear-gradient(145deg,#fffdf6,#f8f4e8);box-shadow:inset 0 0 0 1px #c0a45a55,0 7px 17px #18344a10}
+#bookingComInvoices .booking-payment-card small{color:#718292}
+#bookingComInvoices .booking-payment-card strong{color:#1c3c56}
+#bookingComInvoices .booking-payment-card span{color:#82919d}
+#bookingComInvoices .booking-payment-card .pay-icon{border-color:#d9e1e3;background:#fff}
+#bookingComInvoices .booking-payment-card.current{--pay-accent:#5b9a79}
+#bookingComInvoices .booking-payment-card.overdue{--pay-accent:#c77c70}
+#bookingComInvoices .booking-payment-card.paid{--pay-accent:#54958a}
+#bookingComInvoices .booking-payment-card.no_due{--pay-accent:#b59a51}
+#bookingComInvoices .booking-payment-footnote{color:#748593}
+#bookingComInvoices .booking-com-kpis .kpi{min-height:88px;border-color:#dfe5e7;background:linear-gradient(145deg,#fff,#f8faf9);box-shadow:0 5px 15px #19334a09}
+#bookingComInvoices .booking-com-kpis .kpi small{color:#718292}
+#bookingComInvoices .booking-com-kpis .kpi strong{color:#274960}
+#bookingComInvoices .booking-com-kpis .kpi.gold strong{color:#997c37}
+#bookingComInvoices .booking-com-kpis .kpi.green strong{color:#388268}
+#bookingComInvoices .booking-com-kpis .kpi.red strong{color:#ad625e}
+#bookingComInvoices .booking-com-search-panel{border-color:#d8e1e5;background:linear-gradient(145deg,#fff,#f5f8f7)}
+#bookingComInvoices .booking-com-search-panel .section-head h3{color:#203d56}
+#bookingComInvoices .booking-com-search-panel .section-head .hint{color:#738493}
+#bookingComInvoices .booking-search-eyebrow{color:#5b9290}
+#bookingComInvoices .booking-com-search-grid label{color:#536a7b}
+#bookingComInvoices .booking-com-search-grid .input{border-color:#d8e1e5;background:#fff;color:#183650}
+#bookingComInvoices .booking-com-browser-list,#bookingComInvoices .booking-com-invoice-preview{border-color:#d7e0e3;box-shadow:0 10px 25px #19334a10}
+#bookingComInvoices .booking-com-invoice-row.active{border-color:#c1a45b;background:#fffdf7;box-shadow:inset 0 0 0 1px #c1a45b55,0 7px 16px #19334a10}
+#bookingComInvoices .booking-com-preview-mark{background:#17324b;color:#e7d49a}
+#bookingComInvoices .booking-com-full-register{border-color:#d6e0e4;background:#fff;color:#24425b;box-shadow:0 6px 17px #19334a0a}
+#bookingComInvoices .booking-com-full-register summary{color:#284962}
+#bookingComInvoices .booking-com-full-register summary:after{color:#987c3d}
+#bookingComInvoices .booking-com-full-register .table-wrap{border-color:#dce3e6}
+#bookingComInvoices .booking-com-table th{background:#edf2f2;color:#29465d}
+#bookingComInvoices .booking-com-table td{border-bottom-color:#e6ebed;color:#31495c}
+#bookingComInvoices .booking-com-table tbody tr:nth-child(even){background:#f6f8f8}
+#bookingComInvoices .booking-com-table tbody tr:hover{background:#eef5f3}
+#bookingComInvoices .booking-com-status{border-color:#d6e3e3;background:#f6faf9;color:#3b7374}
+#bookingComInvoices .booking-com-status.draft{border-color:#dbe2e6;color:#647787}
+#bookingComInvoices .booking-com-status.reviewed{border-color:#e7d9aa;background:#fdf9eb;color:#866c2f}
+#bookingComInvoices .booking-com-status.posted{border-color:#c9e3d6;background:#f1faf5;color:#287555}
+#bookingComInvoices .booking-com-status.payment-paid{border-color:#c5e1d2;background:#eff9f3;color:#267250}
+#bookingComInvoices .booking-com-status.payment-current{border-color:#cfe3eb;background:#f1f8fb;color:#28657b}
+#bookingComInvoices .booking-com-status.payment-overdue{border-color:#efd0c9;background:#fff4f1;color:#a14d42}
+#bookingComInvoices .booking-com-status.payment-no_due{border-color:#e7ddb9;background:#fcf8eb;color:#876d2e}
+#bookingComInvoices .booking-com-due-warning{color:#ad554a!important}
+#bookingComInvoices .data-note.booking-com-note{border-color:#d8c78f;background:#fbf8ec;color:#67798a}
+#bookingComInvoices .data-note.booking-com-note b{color:#775f2d}
+#bookingComInvoices .booking-com-form{border-color:#d6c17e;background:#fff}
+#bookingComInvoices .booking-com-total-box{border-color:#d8c68f;background:linear-gradient(110deg,#f7f8f6,#fcfaf3)}
+#bookingComInvoices .booking-com-total-box span{color:#64798a}
+#bookingComInvoices .booking-com-total-box strong{color:#8a7137}
+#bookingComInvoices .booking-payment-modal{background:#0c1b2b91}
+#bookingComInvoices .booking-payment-dialog{border-color:#d2bd7e;background:linear-gradient(145deg,#fff,#f4f7f6);color:#203b53;box-shadow:0 24px 80px #0b1c2a33}
+#bookingComInvoices .booking-payment-close{border-color:#d9e1e4;background:#f7f9f8;color:#37546a}
+#bookingComInvoices .booking-payment-dialog-mark{border-color:#d8c78f;background:#fbf8ed;color:#90753a}
+#bookingComInvoices .booking-payment-dialog h3{color:#203b53}
+#bookingComInvoices .booking-payment-dialog-summary{color:#718292}
+#bookingComInvoices .booking-payment-form-grid label{color:#536a7b}
+#bookingComInvoices .booking-payment-form-grid input{border-color:#d8e1e5;background:#fff;color:#17324b}
+#bookingComInvoices .booking-payment-confirm-note{border-right-color:#5b9c82;background:#eff7f3;color:#557466}
+#bookingComInvoices .booking-hotel-detail-modal{background:#10243b77}
+#bookingComInvoices .booking-hotel-detail-dialog{border-color:#d1bd7d;background:linear-gradient(145deg,#fff,#f4f7f6);color:#203b53;box-shadow:0 28px 80px #0b1c2a33}
+#bookingComInvoices .booking-hotel-detail-head{border-bottom-color:#dce4e6}
+#bookingComInvoices .booking-hotel-detail-head h3{color:#203b53}
+#bookingComInvoices .booking-hotel-detail-head p,#bookingComInvoices .booking-hotel-detail-kpi small{color:#718292}
+#bookingComInvoices .booking-hotel-detail-close{border-color:#d7e0e4;background:#f7f9f8;color:#37546a}
+#bookingComInvoices .booking-hotel-detail-kpi{border-color:#dce4e6;background:linear-gradient(145deg,#fff,#f6f8f7)}
+#bookingComInvoices .booking-hotel-detail-kpi strong{color:#8a7137}
+#bookingComInvoices .booking-hotel-detail-kpi.overdue strong{color:#aa5a50}
+#bookingComInvoices .booking-hotel-detail-kpi.paid strong{color:#37836c}
+#bookingComInvoices .booking-hotel-detail-section h4{color:#28465d}
+#bookingComInvoices .booking-hotel-page-summary{border-color:#dce4e6;background:#f8faf9}
+#bookingComInvoices .booking-hotel-page-summary strong{color:#314c62}
+#bookingComInvoices .booking-hotel-page-summary span{color:#718292}
+#bookingComInvoices .booking-hotel-invoice-table-wrap{border-color:#dce4e6}
+#bookingComInvoices .booking-hotel-invoice-table th{background:#edf2f2;color:#29465d}
+#bookingComInvoices .booking-hotel-invoice-table td{border-bottom-color:#e5eaec;color:#354d61}
+#bookingComInvoices .booking-hotel-detail-actions .btn{border-color:#d7e0e4;background:#fff;color:#2d4b61}
+#bookingComInvoices .booking-hotel-detail-actions .btn.gold{border-color:#bd9a4d;background:linear-gradient(135deg,#b99143,#e1c77f);color:#172d41}
+#bookingComInvoices .booking-com-form .section-head h3{color:#203b53}
+#bookingComInvoices .booking-com-form .btn:not(.gold):not(.green):not(.red):not(.cyan){border-color:#d5dfe2;background:#fff;color:#28465d}
+#bookingComInvoices .booking-com-form .btn.gold{background:linear-gradient(135deg,#b99143,#e1c77f);color:#172d41}
+#bookingComInvoices .booking-com-form .btn.green{background:#e8f5ef;border-color:#aed4c2;color:#276c50}
+#bookingComInvoices .booking-com-form .btn.red{background:#fff1ee;border-color:#ebc2b9;color:#a14d42}
+#bookingComInvoices .booking-com-form .booking-com-file-line .hint{color:#738493}
+#bookingComInvoices .btn:focus-visible,#bookingComInvoices .input:focus-visible{outline-color:#71aaa6}
+@media(max-width:700px){#bookingComInvoices{padding:10px;border-radius:15px}#bookingComInvoices>.hero{padding:18px 15px}#bookingComInvoices .booking-com-browser{grid-template-columns:1fr}#bookingComInvoices .booking-com-hotel-cards{grid-template-columns:repeat(2,minmax(0,1fr))}#bookingComInvoices .booking-com-kpis{gap:8px}#bookingComInvoices .booking-com-kpis .kpi{padding:11px}#bookingComInvoices .booking-com-kpis .kpi strong{font-size:16px}}
+@media(max-width:430px){#bookingComInvoices .booking-com-hotel-cards{grid-template-columns:1fr}#bookingComInvoices .booking-com-kpis .kpi{min-height:78px}}
+@media print{#bookingComInvoices{padding:0;border:0;border-radius:0;background:#fff;box-shadow:none}#bookingComInvoices>.hero{background:#fff;box-shadow:none}}
+</style>
 <style id="platform-integrations-style">.platform-integrations-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}.platform-integration-card{position:relative;overflow:hidden;min-height:220px;padding:22px;border:1px solid #34536c;border-radius:18px;background:linear-gradient(145deg,#142f49,#0a1a2b);box-shadow:0 12px 28px #0003}.platform-integration-card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#e8bd5b,#70dbea)}.platform-integration-icon{display:grid;place-items:center;width:54px;height:54px;margin-bottom:15px;border:1px solid #b89448;border-radius:16px;background:#142e47;color:#f3d57e;font-size:25px}.platform-integration-card h3{margin:0 0 8px;color:#f3d57e;font-size:17px}.platform-integration-card p{min-height:42px;margin:0;color:#afc1cf;font-size:11px;line-height:1.9}.platform-integration-status{display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding:7px 11px;border:1px solid #8b713b;border-radius:30px;background:#392f1d55;color:#f3d57e;font-size:10px}.platform-integration-status i{width:7px;height:7px;border-radius:50%;background:#e8bd5b;box-shadow:0 0 8px #e8bd5b88}.platform-integration-footer{margin-top:15px;padding:14px 16px;border:1px solid #34536c;border-radius:12px;background:#0b1b2c;color:#aebfce;font-size:11px;line-height:1.9}.platform-integration-footer strong{color:#70dbea}@media(max-width:800px){.platform-integrations-grid{grid-template-columns:1fr}.platform-integration-card{min-height:0}.platform-integration-card p{min-height:0}}</style>
 
 
