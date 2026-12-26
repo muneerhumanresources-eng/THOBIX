@@ -9422,22 +9422,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .sidebar>.nav-btn.active>span:first-child{border-color:color-mix(in srgb,var(--item-accent,#d7b66a) 58%,transparent);background:color-mix(in srgb,var(--item-accent,#d7b66a) 28%,transparent);color:#fff;box-shadow:0 0 13px color-mix(in srgb,var(--item-accent,#d7b66a) 18%,transparent)}
 .sidebar>.nav-btn:not(.active):hover{border-color:color-mix(in srgb,var(--item-accent,#80bdb3) 30%,transparent)!important;background:color-mix(in srgb,var(--item-accent,#80bdb3) 8%,rgba(255,255,255,.035))!important;transform:translateX(-2px)}
 @media(max-width:900px){.sidebar>.nav-group-label{padding-block:7px!important;margin-block:11px 5px!important}.sidebar>.nav-btn>span:first-child{min-width:25px;height:25px;margin-inline-end:5px}}
-/* لوحة مستلهمة من الصورة المرسلة: عاجي دافئ، ذهبي هادئ، وتركوازي للأرقام/التمييز. */
-.sidebar>.nav-group-label{--nav-accent:#d4b36a!important;border-color:rgba(212,179,106,.35)!important;background:linear-gradient(100deg,rgba(212,179,106,.16),rgba(255,255,255,.035))!important;color:#e4cc91!important}
-.sidebar>.nav-group-label:before{background:#d4b36a!important;box-shadow:0 0 10px rgba(212,179,106,.38)!important}
-.sidebar>.nav-btn{min-height:42px;margin:3px 2px!important;padding:6px 10px!important;border:1px solid rgba(210,184,126,.46)!important;border-radius:11px!important;background:linear-gradient(110deg,#f5f1e8,#eae6dc)!important;color:#29353a!important;font-weight:700!important;box-shadow:0 2px 7px rgba(0,0,0,.12)!important}
-.sidebar>.nav-btn>span:first-child{border-color:rgba(61,142,135,.28)!important;background:rgba(61,142,135,.12)!important;color:#397e79!important}
-.sidebar>.nav-btn.active{border-color:#c9a957!important;border-right:4px solid #3caaa0!important;background:linear-gradient(105deg,#d9efeb,#f4efe2)!important;color:#183d3c!important;box-shadow:0 4px 14px rgba(35,101,96,.20),inset 0 0 0 1px rgba(255,255,255,.7)!important}
-.sidebar>.nav-btn.active>span:first-child{border-color:rgba(46,137,129,.42)!important;background:#c5e8e2!important;color:#216e68!important;box-shadow:0 2px 8px rgba(46,137,129,.12)!important}
-.sidebar>.nav-btn:not(.active):hover{border-color:#c9a957!important;background:linear-gradient(105deg,#fffaf0,#e3f0ed)!important;color:#1e4b49!important;box-shadow:0 4px 12px rgba(0,0,0,.16)!important}
-.sidebar>.nav-btn{position:relative;isolation:isolate;overflow:hidden}
-.sidebar>.nav-btn>*{position:relative;z-index:1}
-.sidebar>.nav-btn.active{animation:grandio-active-glow 4.8s ease-in-out infinite}
-.sidebar>.nav-btn.active:after{content:"";position:absolute;z-index:0;top:-45%;bottom:-45%;left:-48%;width:26%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.48),rgba(204,173,99,.16),transparent);pointer-events:none;animation:grandio-active-sheen 5.6s ease-in-out infinite}
-.sidebar>.nav-btn:not(.active):hover>span:first-child{transform:scale(1.07);border-color:rgba(53,154,145,.55)!important;background:rgba(61,170,160,.20)!important;transition:transform .22s ease,background-color .22s ease,border-color .22s ease}
-@keyframes grandio-active-sheen{0%,18%{left:-48%;opacity:0}28%{opacity:.65}58%{left:128%;opacity:.3}70%,100%{left:128%;opacity:0}}
-@keyframes grandio-active-glow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.035)}}
-@media(prefers-reduced-motion:reduce){.sidebar>.nav-btn,.sidebar>.nav-btn.active,.sidebar>.nav-btn.active:after,.sidebar>.nav-btn:not(.active):hover>span:first-child{animation:none!important;transition:none!important;transform:none!important}}
 </style>
 </body>
 </html>
