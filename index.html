@@ -9256,6 +9256,28 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  body.booking-com-report-printing #bookingComReportArea[data-booking-print-clone="1"].booking-report-wide-hotel-print #bookingReportHotelWrap:has(.booking-report-hotel-table tbody tr:nth-child(16)) .booking-report-branch-amount small{font-size:5.2pt!important;line-height:1!important}
 }
 </style>
+<style id="booking-com-report-clear-centered-print">
+@media print{
+ body.booking-com-report-printing #bookingComReportArea[data-booking-print-clone="1"].booking-report-wide-hotel-print #bookingReportHotelWrap:not([hidden]) .booking-report-hotel-table th,
+ body.booking-com-report-printing #bookingComReportArea[data-booking-print-clone="1"].booking-report-wide-hotel-print #bookingReportHotelWrap:not([hidden]) .booking-report-hotel-table td{font-family:Arial,Tahoma,sans-serif!important;font-size:8pt!important;line-height:1.25!important;padding:.8mm .6mm!important;text-align:center!important;vertical-align:middle!important}
+ body.booking-com-report-printing #bookingComReportArea[data-booking-print-clone="1"].booking-report-wide-hotel-print #bookingReportHotelWrap[data-branch-count="3"] .booking-report-hotel-table th,
+ body.booking-com-report-printing #bookingComReportArea[data-booking-print-clone="1"].booking-report-wide-hotel-print #bookingReportHotelWrap[data-branch-count="3"] .booking-report-hotel-table td{font-size:7.8pt!important;padding:.7mm .5mm!important}
+ body.booking-com-report-printing #bookingComReportArea[data-booking-print-clone="1"].booking-report-wide-hotel-print #bookingReportHotelWrap[data-branch-count="4"] .booking-report-hotel-table th,
+ body.booking-com-report-printing #bookingComReportArea[data-booking-print-clone="1"].booking-report-wide-hotel-print #bookingReportHotelWrap[data-branch-count="4"] .booking-report-hotel-table td,
+ body.booking-com-report-printing #bookingComReportArea[data-booking-print-clone="1"].booking-report-wide-hotel-print #bookingReportHotelWrap[data-branch-count="5"] .booking-report-hotel-table th,
+ body.booking-com-report-printing #bookingComReportArea[data-booking-print-clone="1"].booking-report-wide-hotel-print #bookingReportHotelWrap[data-branch-count="5"] .booking-report-hotel-table td{font-size:7.5pt!important;padding:.65mm .45mm!important}
+ body.booking-com-report-printing #bookingComReportArea[data-booking-print-clone="1"].booking-report-wide-hotel-print #bookingReportHotelWrap[data-branch-count="6"] .booking-report-hotel-table th,
+ body.booking-com-report-printing #bookingComReportArea[data-booking-print-clone="1"].booking-report-wide-hotel-print #bookingReportHotelWrap[data-branch-count="6"] .booking-report-hotel-table td,
+ body.booking-com-report-printing #bookingComReportArea[data-booking-print-clone="1"].booking-report-wide-hotel-print #bookingReportHotelWrap[data-branch-count="7"] .booking-report-hotel-table th,
+ body.booking-com-report-printing #bookingComReportArea[data-booking-print-clone="1"].booking-report-wide-hotel-print #bookingReportHotelWrap[data-branch-count="7"] .booking-report-hotel-table td{font-size:7pt!important;padding:.55mm .4mm!important}
+ body.booking-com-report-printing #bookingComReportArea[data-booking-print-clone="1"].booking-report-wide-hotel-print #bookingReportHotelWrap:not([hidden]) .booking-report-branch-amount strong{font-family:Arial,Tahoma,sans-serif!important;font-size:8.5pt!important;line-height:1.15!important;text-align:center!important}
+ body.booking-com-report-printing #bookingComReportArea[data-booking-print-clone="1"].booking-report-wide-hotel-print #bookingReportHotelWrap[data-branch-count="6"] .booking-report-branch-amount strong,
+ body.booking-com-report-printing #bookingComReportArea[data-booking-print-clone="1"].booking-report-wide-hotel-print #bookingReportHotelWrap[data-branch-count="7"] .booking-report-branch-amount strong{font-size:7.8pt!important}
+ body.booking-com-report-printing #bookingComReportArea[data-booking-print-clone="1"].booking-report-wide-hotel-print #bookingReportHotelWrap:not([hidden]) .booking-report-branch-amount small{font-family:Arial,Tahoma,sans-serif!important;font-size:6.7pt!important;line-height:1.15!important;text-align:center!important}
+ body.booking-com-report-printing #bookingComReportArea[data-booking-print-clone="1"].booking-report-wide-hotel-print #bookingReportHotelWrap[data-branch-count="6"] .booking-report-branch-amount small,
+ body.booking-com-report-printing #bookingComReportArea[data-booking-print-clone="1"].booking-report-wide-hotel-print #bookingReportHotelWrap[data-branch-count="7"] .booking-report-branch-amount small{font-size:6.2pt!important}
+}
+</style>
 <style id="hotel-reservation-upcoming-quick-filters">
 .hr-upcoming-quick-filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px;padding:12px;border:1px solid #d7e3ea;border-radius:14px;background:linear-gradient(120deg,#f5fbfd,#edf6fa)}
 .hr-upcoming-quick-filters>span{font-size:12px;font-weight:800;color:#365269;margin-inline-end:4px}
