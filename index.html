@@ -8922,6 +8922,21 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-grandio-booking
 
 /* Booking treasury — isolated ledger and mobile-friendly statement */
 #bookingComTopTabs .booking-top-tab[aria-selected="true"]{box-shadow:inset 0 -2px #c5a45f}
+
+/* Booking navigation: distinct, legible section colors on desktop and mobile */
+#bookingComTopTabs .booking-top-tab{position:relative;overflow:hidden;border-color:var(--booking-tab-line);background:var(--booking-tab-soft);color:var(--booking-tab-ink);box-shadow:0 2px 8px #17324b0a}
+#bookingComTopTabs .booking-top-tab[data-booking-top-tab="dashboard"]{--booking-tab-main:#3977a4;--booking-tab-soft:#eef6fb;--booking-tab-line:#c8ddeb;--booking-tab-ink:#234f6c}
+#bookingComTopTabs .booking-top-tab[data-booking-top-tab="register"]{--booking-tab-main:#34836a;--booking-tab-soft:#edf8f2;--booking-tab-line:#c6e4d5;--booking-tab-ink:#245d4c}
+#bookingComTopTabs .booking-top-tab[data-booking-top-tab="invoices"]{--booking-tab-main:#7561a8;--booking-tab-soft:#f4f1fa;--booking-tab-line:#dbd2ed;--booking-tab-ink:#514477}
+#bookingComTopTabs .booking-top-tab[data-booking-top-tab="treasury"]{--booking-tab-main:#a27a28;--booking-tab-soft:#fbf6e9;--booking-tab-line:#e9d9ac;--booking-tab-ink:#76591f}
+#bookingComTopTabs .booking-top-tab[data-booking-top-tab="report"]{--booking-tab-main:#328585;--booking-tab-soft:#edf8f7;--booking-tab-line:#c5e3e1;--booking-tab-ink:#245f60}
+#bookingComTopTabs .booking-top-tab .tab-icon{background:color-mix(in srgb,var(--booking-tab-main) 13%,white);color:var(--booking-tab-main);font-weight:900}
+#bookingComTopTabs .booking-top-tab:hover{border-color:var(--booking-tab-main);background:color-mix(in srgb,var(--booking-tab-main) 10%,white);color:var(--booking-tab-ink);transform:translateY(-1px)}
+#bookingComTopTabs .booking-top-tab[aria-selected="true"]{border-color:var(--booking-tab-main);background:linear-gradient(130deg,var(--booking-tab-main),color-mix(in srgb,var(--booking-tab-main) 76%,#17324b));color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--booking-tab-main) 24%,transparent),inset 0 0 0 1px #ffffff24}
+#bookingComTopTabs .booking-top-tab[aria-selected="true"] .tab-icon{background:#ffffff26;color:#fff}
+#bookingComTopTabs .booking-top-tab:focus-visible{outline:3px solid color-mix(in srgb,var(--booking-tab-main) 35%,white);outline-offset:2px}
+@media(max-width:760px){#bookingComTopTabs .booking-top-tab{min-height:50px}}
+
 #bookingComInvoices .booking-luxe-treasury-area{min-width:0;width:100%;grid-template-columns:minmax(0,1fr)}.booking-treasury-shell{min-width:0;width:100%;max-width:100%}.booking-treasury-ledger,.booking-treasury-entry{min-width:0}
 .booking-treasury-shell{padding:clamp(14px,2.5vw,25px);border:1px solid #dce5e5;border-radius:18px;background:radial-gradient(ellipse at 100% 0,#f0f5f3 0,transparent 42%),#fff;box-shadow:0 12px 35px #17324b0d;color:#1c3a50}
 .booking-treasury-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid #e0e7e8}
