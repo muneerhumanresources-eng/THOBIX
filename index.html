@@ -8877,7 +8877,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-grandio-booking
 .booking-dashboard-heading h3{margin:5px 0;color:#193750;font-size:17px}
 .booking-dashboard-heading p{margin:0;color:#758493;font-size:10px;line-height:1.7}
 .booking-dashboard-heading .booking-dashboard-count{padding:7px 11px;border:1px solid #e1d4b3;border-radius:999px;background:#fbf8ef;color:#856c35;font-size:10px;font-weight:700;white-space:nowrap}
-#bookingComHotelCards{margin:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#bookingComInvoices #bookingComHotelCards{margin:0;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px}
 #bookingComHotelCards .booking-com-hotel-card{min-height:190px;padding:17px;border-radius:16px;display:flex;flex-direction:column;align-items:stretch;gap:0;text-align:right}
 #bookingComHotelCards .booking-com-hotel-card>strong{font-size:14px;line-height:1.5}
 #bookingComHotelCards .booking-com-hotel-card>small{margin-top:5px}
@@ -8937,8 +8937,8 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-grandio-booking
 .booking-five-star-table .amount{text-align:left;direction:ltr;font-family:Arial,sans-serif;font-variant-numeric:tabular-nums}
 .booking-five-star-detail-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px;flex-wrap:wrap}
 .booking-five-star-detail-actions .btn.gold{background:linear-gradient(130deg,#b79345,#e3cc8e);border-color:#c3a258;color:#183047}
-@media(max-width:760px){#bookingComTopTabs{gap:5px;padding:5px}.booking-dashboard-heading{align-items:flex-start;flex-direction:column;padding:15px}.booking-dashboard-heading .booking-dashboard-count{align-self:flex-start}#bookingComHotelCards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.booking-register-intro .register-steps{grid-template-columns:1fr}.booking-five-star-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.booking-five-star-detail{padding:15px}}
-@media(max-width:420px){#bookingComTopTabs .booking-top-tab{gap:5px;min-height:45px;padding:7px 4px;font-size:10px}#bookingComTopTabs .booking-top-tab .tab-icon{width:22px;height:22px;font-size:13px}#bookingComHotelCards{grid-template-columns:1fr}.booking-hotel-metric{padding:7px}.booking-five-star-detail-head h3{font-size:17px}}
+@media(max-width:760px){#bookingComTopTabs{gap:5px;padding:5px}.booking-dashboard-heading{align-items:flex-start;flex-direction:column;padding:15px}.booking-dashboard-heading .booking-dashboard-count{align-self:flex-start}#bookingComInvoices #bookingComHotelCards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}.booking-register-intro .register-steps{grid-template-columns:1fr}.booking-five-star-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.booking-five-star-detail{padding:15px}}
+@media(max-width:420px){#bookingComTopTabs .booking-top-tab{gap:5px;min-height:45px;padding:7px 4px;font-size:10px}#bookingComTopTabs .booking-top-tab .tab-icon{width:22px;height:22px;font-size:13px}#bookingComInvoices #bookingComHotelCards{grid-template-columns:1fr!important}.booking-hotel-metric{padding:7px}.booking-five-star-detail-head h3{font-size:17px}}
 
 /* Booking treasury — isolated ledger and mobile-friendly statement */
 #bookingComTopTabs .booking-top-tab[aria-selected="true"]{box-shadow:inset 0 -2px #c5a45f}
