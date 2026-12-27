@@ -9486,5 +9486,22 @@ body.grandio-dashboard-appearance #dashboard .kpi-period-panel>.kpis>.kpi:first-
 #bookingComInvoices .booking-com-hotel-card.selected{box-shadow:0 0 0 1px rgba(232,189,91,.3),0 8px 22px rgba(0,0,0,.18),0 0 16px rgba(232,189,91,.12)}
 @media(prefers-reduced-motion:reduce){#hotelReservations .kpi,#bookingComInvoices .booking-com-hotel-card,#bookingComInvoices .booking-com-hotel-card:before{transition:none!important;transform:none!important}#bookingComInvoices .booking-com-hotel-card:before{display:none!important}}
 </style>
+<style id="grandio-keyboard-focus-cards-v1">
+/* حلقة تركيز مرئية للوحة المفاتيح، مع إبقائها مخفية أثناء النقر العادي. */
+#bookingComInvoices .booking-com-hotel-card:focus-visible,#hotelReservations .hotel-reservation-tabs button:focus-visible,#hotelReservations .hr-upcoming-quick-filters button:focus-visible{position:relative;z-index:5;outline:3px solid #70dbea!important;outline-offset:3px!important;box-shadow:0 0 0 5px rgba(112,219,234,.17),0 0 17px rgba(232,189,91,.22)!important}
+@media(prefers-reduced-motion:reduce){#bookingComInvoices .booking-com-hotel-card:focus-visible,#hotelReservations .hotel-reservation-tabs button:focus-visible,#hotelReservations .hr-upcoming-quick-filters button:focus-visible{transition:none!important}}
+</style>
+<style id="grandio-liquid-hotel-card-prototype-v1">
+/* نموذج «السائل الفاخر» على بطاقة الفندق فقط؛ لا يغيّر محتوى البطاقة أو وظيفتها. */
+#bookingComInvoices .booking-com-hotel-card:before{inset:-70% -40%;background:linear-gradient(112deg,transparent 10%,rgba(48,174,185,.5) 28%,rgba(229,184,89,.56) 40%,rgba(255,255,255,.78) 47%,rgba(52,174,180,.45) 57%,rgba(79,132,176,.32) 69%,transparent 82%);background-size:220% 180%;transform:translateX(22%);filter:saturate(1.25)}
+#bookingComInvoices .booking-com-hotel-card:after{content:"";position:absolute;inset:0;z-index:0;opacity:0;pointer-events:none;background-image:radial-gradient(circle at 18% 80%,transparent 0 5px,rgba(56,176,184,.92) 5.5px,rgba(255,255,255,.92) 6.4px,rgba(255,255,255,.12) 8px,transparent 12px),radial-gradient(circle at 37% 93%,transparent 0 3.5px,rgba(219,179,88,.95) 4px,rgba(255,255,255,.92) 4.8px,transparent 9px),radial-gradient(circle at 69% 88%,transparent 0 5px,rgba(56,176,184,.88) 5.5px,rgba(255,255,255,.95) 6.4px,rgba(255,255,255,.1) 8px,transparent 12px),radial-gradient(circle at 88% 76%,transparent 0 3.5px,rgba(219,179,88,.9) 4px,rgba(255,255,255,.9) 4.8px,transparent 9px);background-size:100% 100%;background-repeat:no-repeat;filter:drop-shadow(0 0 5px rgba(56,180,184,.55))}
+@media(hover:hover) and (pointer:fine){#bookingComInvoices .booking-com-hotel-card:hover:before{opacity:.96;animation:grandio-oil-sheen 1.35s cubic-bezier(.2,.7,.25,1) both}#bookingComInvoices .booking-com-hotel-card:hover:after{animation:grandio-liquid-bubbles 1.2s ease-out both}}
+#bookingComInvoices .booking-com-hotel-card:focus-visible:before{opacity:.82;animation:grandio-oil-sheen 1.35s cubic-bezier(.2,.7,.25,1) both}
+#bookingComInvoices .booking-com-hotel-card:focus-visible:after{animation:grandio-liquid-bubbles 1.2s ease-out both}
+#bookingComInvoices .booking-com-hotel-card:active:after{animation:grandio-liquid-bubbles .58s ease-out both}
+@keyframes grandio-oil-sheen{from{background-position:100% 50%;transform:translateX(22%)}to{background-position:0 50%;transform:translateX(-18%)}}
+@keyframes grandio-liquid-bubbles{0%{opacity:0;transform:translateY(12px) scale(.96)}18%,62%{opacity:.92}100%{opacity:0;transform:translateY(-10px) scale(1.03)}}
+@media(prefers-reduced-motion:reduce){#bookingComInvoices .booking-com-hotel-card:before,#bookingComInvoices .booking-com-hotel-card:after{animation:none!important;display:none!important}}
+</style>
 </body>
 </html>
