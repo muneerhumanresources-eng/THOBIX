@@ -9423,5 +9423,28 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .sidebar>.nav-btn:not(.active):hover{border-color:color-mix(in srgb,var(--item-accent,#80bdb3) 30%,transparent)!important;background:color-mix(in srgb,var(--item-accent,#80bdb3) 8%,rgba(255,255,255,.035))!important;transform:translateX(-2px)}
 @media(max-width:900px){.sidebar>.nav-group-label{padding-block:7px!important;margin-block:11px 5px!important}.sidebar>.nav-btn>span:first-child{min-width:25px;height:25px;margin-inline-end:5px}}
 </style>
+<style id="grandio-dashboard-metric-cards-model1">
+/* النموذج 1: بطاقات فاتحة بحدود شامبانيا، مع توهج ذهبي/تركوازي هادئ للمؤشر الأبرز. */
+body.grandio-dashboard-appearance #dashboard .claim-dashboard-panel>.kpis>.kpi,
+body.grandio-dashboard-appearance #dashboard .kpi-period-panel>.kpis>.kpi{position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(194,157,72,.72)!important;border-radius:15px!important;background:linear-gradient(135deg,#fff9ec 0%,#f3ead6 58%,#fffdf7 100%)!important;color:#26383a!important;box-shadow:0 5px 17px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.94)!important;transition:transform .22s ease,border-color .28s ease,box-shadow .28s ease!important}
+body.grandio-dashboard-appearance #dashboard .claim-dashboard-panel>.kpis>.kpi small,
+body.grandio-dashboard-appearance #dashboard .kpi-period-panel>.kpis>.kpi small{position:relative;z-index:2;color:#59696c!important;font-weight:700}
+body.grandio-dashboard-appearance #dashboard .claim-dashboard-panel>.kpis>.kpi strong,
+body.grandio-dashboard-appearance #dashboard .kpi-period-panel>.kpis>.kpi strong{position:relative;z-index:2;color:#20383a!important;text-shadow:none!important}
+body.grandio-dashboard-appearance #dashboard .claim-dashboard-panel>.kpis>.kpi.green strong,
+body.grandio-dashboard-appearance #dashboard .kpi-period-panel>.kpis>.kpi.green strong{color:#18776e!important}
+body.grandio-dashboard-appearance #dashboard .claim-dashboard-panel>.kpis>.kpi.red strong,
+body.grandio-dashboard-appearance #dashboard .kpi-period-panel>.kpis>.kpi.red strong{color:#98524c!important}
+body.grandio-dashboard-appearance #dashboard .claim-dashboard-panel>.kpis>.kpi.gold strong,
+body.grandio-dashboard-appearance #dashboard .kpi-period-panel>.kpis>.kpi.gold strong{color:#81601d!important}
+body.grandio-dashboard-appearance #dashboard .claim-dashboard-panel>.kpis>.kpi:before,
+body.grandio-dashboard-appearance #dashboard .kpi-period-panel>.kpis>.kpi:before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:3px;background:linear-gradient(90deg,rgba(202,168,91,.3),rgba(91,179,166,.38),rgba(202,168,91,.3))!important;opacity:.72;pointer-events:none}
+body.grandio-dashboard-appearance #dashboard .kpi-period-panel>.kpis>.kpi:first-child{border-color:#5bbdb2!important;box-shadow:0 0 0 1px rgba(82,188,177,.22),0 7px 19px rgba(20,49,51,.2),inset 0 1px 0 rgba(255,255,255,.96)!important;animation:grandio-metric-edge-pulse 4.8s ease-in-out infinite}
+body.grandio-dashboard-appearance #dashboard .kpi-period-panel>.kpis>.kpi:first-child:before{height:4px;background:linear-gradient(90deg,#c9a54d,#62c7bb,#e7c469,#c9a54d)!important;background-size:220% 100%;animation:grandio-metric-edge-sweep 5.8s ease-in-out infinite;opacity:.95}
+@media(hover:hover){body.grandio-dashboard-appearance #dashboard .claim-dashboard-panel>.kpis>.kpi:hover,body.grandio-dashboard-appearance #dashboard .kpi-period-panel>.kpis>.kpi:hover{transform:translateY(-3px);border-color:#67bcb0!important;box-shadow:0 8px 22px rgba(20,49,51,.25),0 0 13px rgba(87,194,181,.22),inset 0 1px 0 rgba(255,255,255,.98)!important}}
+@keyframes grandio-metric-edge-pulse{0%,100%{box-shadow:0 0 0 1px rgba(82,188,177,.15),0 6px 18px rgba(20,49,51,.17),inset 0 1px 0 rgba(255,255,255,.96)}50%{box-shadow:0 0 0 1px rgba(82,188,177,.48),0 0 22px rgba(76,196,182,.3),0 0 31px rgba(221,187,100,.16),inset 0 1px 0 rgba(255,255,255,.98)}}
+@keyframes grandio-metric-edge-sweep{0%,15%{background-position:100% 50%;filter:saturate(.9)}55%{background-position:0 50%;filter:saturate(1.18)}100%{background-position:100% 50%;filter:saturate(.9)}}
+@media(prefers-reduced-motion:reduce){body.grandio-dashboard-appearance #dashboard .claim-dashboard-panel>.kpis>.kpi,body.grandio-dashboard-appearance #dashboard .kpi-period-panel>.kpis>.kpi,body.grandio-dashboard-appearance #dashboard .kpi-period-panel>.kpis>.kpi:first-child,body.grandio-dashboard-appearance #dashboard .kpi-period-panel>.kpis>.kpi:first-child:before{animation:none!important;transition:none!important;transform:none!important}}
+</style>
 </body>
 </html>
