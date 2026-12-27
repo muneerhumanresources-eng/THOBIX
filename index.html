@@ -9470,5 +9470,21 @@ body.grandio-dashboard-appearance #dashboard .kpi-period-panel>.kpis>.kpi:first-
 @keyframes grandio-section-arrive-v2{from{opacity:.82;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.sidebar>.nav-btn,.sidebar>.nav-btn:after,.sidebar>.nav-btn.active>span:first-child{transition:none!important;transform:none!important}.view.active{animation:none!important}}
 </style>
+<style id="grandio-toast-motion-v1">
+/* ظهور لطيف لإشعارات الحالة؛ تبقى الرسالة ومؤقتها كما هما في منطق النظام. */
+#toast[style*="display: block"]{animation:grandio-toast-arrive .24s cubic-bezier(.2,.75,.25,1) both}
+@keyframes grandio-toast-arrive{from{opacity:0;transform:translateX(-50%) translateY(9px) scale(.985)}to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){#toast[style*="display: block"]{animation:none!important}}
+</style>
+<style id="grandio-hotel-reservation-cards-motion-v1">
+/* لمسات موضعية على مؤشرات الحجوزات وبطاقات اختيار الفندق؛ لا تشمل الصفوف أو الجداول. */
+#hotelReservations .kpi{transform-style:preserve-3d;transition:border-color .2s ease,box-shadow .22s ease}
+#bookingComInvoices .booking-com-hotel-card{position:relative;isolation:isolate;overflow:hidden;transform-style:preserve-3d;transition:border-color .2s ease,box-shadow .22s ease,filter .2s ease}
+#bookingComInvoices .booking-com-hotel-card:before{content:"";position:absolute;inset:-70% -35%;z-index:0;background:linear-gradient(105deg,transparent 43%,rgba(255,255,255,.08) 49%,rgba(232,189,91,.13) 52%,transparent 59%);opacity:0;transform:translateX(24%);transition:opacity .22s ease,transform .42s cubic-bezier(.2,.75,.25,1);pointer-events:none}
+#bookingComInvoices .booking-com-hotel-card>*{position:relative;z-index:1}
+@media(hover:hover) and (pointer:fine){#hotelReservations .kpi:hover{border-color:rgba(99,190,181,.8)!important;box-shadow:0 8px 20px rgba(0,0,0,.16),0 0 14px rgba(82,188,177,.13)!important}#bookingComInvoices .booking-com-hotel-card:hover{border-color:#69c6bd;box-shadow:0 10px 24px rgba(0,0,0,.2),0 0 18px rgba(82,188,177,.2);filter:brightness(1.045)}#bookingComInvoices .booking-com-hotel-card:hover:before{opacity:1;transform:translateX(-18%)}}
+#bookingComInvoices .booking-com-hotel-card.selected{box-shadow:0 0 0 1px rgba(232,189,91,.3),0 8px 22px rgba(0,0,0,.18),0 0 16px rgba(232,189,91,.12)}
+@media(prefers-reduced-motion:reduce){#hotelReservations .kpi,#bookingComInvoices .booking-com-hotel-card,#bookingComInvoices .booking-com-hotel-card:before{transition:none!important;transform:none!important}#bookingComInvoices .booking-com-hotel-card:before{display:none!important}}
+</style>
 </body>
 </html>
