@@ -9591,5 +9591,24 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 /* محلي فقط: إلغاء لون التحويم الفاتح بصفوف قائمة الحجوزات القادمة؛ النقر والتركيز وباقي الوظائف محفوظة. */
 #hotelReservationList .hr-clickable-reservation-row:hover td{background:transparent!important}
 </style>
+
+<style id="local-reservation-voucher-readable-text-v1">
+/* محلي فقط: تحسين وضوح نص بطاقة السند وسجلها دون تغيير البيانات أو الوظائف. */
+#hotelReservations .hr-book-meta small,#hotelReservations .hr-book-field small{font-size:10px!important;color:#526676!important;font-weight:700!important;line-height:1.55!important}
+#hotelReservations .hr-book-meta b,#hotelReservations .hr-book-field b{font-size:13px!important;color:#173247!important;font-weight:800!important;line-height:1.6!important}
+#hotelReservations .hr-book-en,#hotelReservations .hr-book-brand small{font-size:10px!important;color:#526675!important}
+#hotelReservations .hr-book-stamp{font-size:11px!important;color:#6e5525!important;font-weight:800!important}
+#hotelReservations .hr-book-title small{font-size:10px!important;color:#7a5c2a!important}
+#hotelReservations .hr-book-state{font-size:11px!important;font-weight:800!important}
+#hotelReservations .hr-book-amount small{font-size:11px!important}
+#hotelReservations .hr-book-amount strong{font-size:24px!important}
+#hotelReservations .hr-book-note{font-size:12px!important;color:#334c60!important;font-weight:600!important;line-height:1.85!important}
+#hotelReservations .hr-receipt-register-details>summary{font-size:14px!important;color:#334c60!important;font-weight:800!important;line-height:1.6!important}
+#hotelReservations .hr-receipt-register-details thead th{font-size:12px!important;color:#f6e2ae!important;font-weight:800!important;padding:12px 9px!important;line-height:1.5!important}
+#hotelReservations .hr-receipt-register-details tbody td{font-size:13px!important;color:#20384b!important;font-weight:600!important;line-height:1.65!important;padding:12px 9px!important;background:#fff!important;border-bottom:1px solid #d7e0e6!important}
+#hotelReservations .hr-receipt-register-details tbody tr:nth-child(even) td{background:#f1f5f7!important}
+#hotelReservations .hr-receipt-register-details tbody tr:hover td{background:#e7f0f4!important}
+@media(max-width:650px){#hotelReservations .hr-book-meta small,#hotelReservations .hr-book-field small{font-size:9px!important}#hotelReservations .hr-book-meta b,#hotelReservations .hr-book-field b{font-size:12px!important}#hotelReservations .hr-book-note{font-size:10px!important}#hotelReservations .hr-receipt-register-details thead th{font-size:11px!important;padding:10px 6px!important}#hotelReservations .hr-receipt-register-details tbody td{font-size:12px!important;padding:10px 6px!important}}
+</style>
 </body>
 </html>
