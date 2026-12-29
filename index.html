@@ -2231,7 +2231,7 @@ function makeId(prefix){return prefix+'-'+Date.now()+'-'+Math.random().toString(
 function localDate(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
 function monthNow(){return localDate().slice(0,7)}
 function fmt(v){return new Intl.NumberFormat('ar-SA',{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(v)||0)+' ر.س'}
-function fmtExpense(v){return fmt(Math.abs(Number(v)||0))}
+function fmtExpense(v){return new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}).format(Math.abs(Number(v)||0))+' ر.س'}
 function branchName(id){return db.branches.find(x=>x.id===id)?.name||'غير محدد'}
 const BRANCH_SCOPE_KEY='GRANDIO_RMS_COMPANY_ACTIVE_BRANCH_SCOPE_V1';
 function canViewAllBranches(){return ['superadmin','manager','reportViewer','المدير العام','السوبر أدمن'].includes(authCurrent?.role)}
@@ -9585,7 +9585,67 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 @media(max-width:600px){.expense-statement{padding:12px}.expense-statement-header{align-items:flex-start;flex-direction:column}.expense-statement-actions,.expense-statement-actions .btn{width:100%}.expense-statement-meta{grid-template-columns:1fr}.expense-statement-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.expense-statement-card strong{font-size:14px}.expense-statement-block:first-child .expense-statement-table{min-width:560px}}
 @media print{body.print-expense-statement{background:#fff!important;color:#203b5e!important}body.print-expense-statement *{visibility:hidden!important}body.print-expense-statement #expenseStatement,body.print-expense-statement #expenseStatement *{visibility:visible!important}body.print-expense-statement #expenseStatement{position:absolute!important;top:0!important;right:0!important;left:0!important;width:100%!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;color:#203b5e!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}body.print-expense-statement #expenseStatement .expense-statement-actions{display:none!important}body.print-expense-statement #expenseStatement .expense-statement-header h4{color:#203b5e!important}body.print-expense-statement #expenseStatement .expense-statement-header{border-bottom-color:#c79a43!important}body.print-expense-statement #expenseStatement .expense-statement-meta>div,body.print-expense-statement #expenseStatement .expense-statement-card,body.print-expense-statement #expenseStatement .expense-statement-block{background:#fff!important;border-color:#cbd4dc!important}body.print-expense-statement #expenseStatement .expense-statement-meta span,body.print-expense-statement #expenseStatement .expense-statement-card small,body.print-expense-statement #expenseStatement .expense-statement-note{color:#657687!important}body.print-expense-statement #expenseStatement .expense-statement-meta b,body.print-expense-statement #expenseStatement .expense-statement-card strong,body.print-expense-statement #expenseStatement .expense-statement-block h5,body.print-expense-statement #expenseStatement .expense-statement-table td{color:#203b5e!important}body.print-expense-statement #expenseStatement .expense-statement-card.main{background:#203b5e!important;border-color:#203b5e!important}body.print-expense-statement #expenseStatement .expense-statement-card.main small,body.print-expense-statement #expenseStatement .expense-statement-card.main strong{color:#fff!important}body.print-expense-statement #expenseStatement .expense-statement-grid{grid-template-columns:1.15fr .85fr!important}body.print-expense-statement #expenseStatement .expense-statement-table{width:100%!important;min-width:0!important;font-size:8pt!important}body.print-expense-statement #expenseStatement .expense-statement-table th,body.print-expense-statement #expenseStatement .expense-statement-table td{padding:4px!important;border-color:#cad2d9!important}body.print-expense-statement #expenseStatement .expense-statement-table thead th{background:#203b5e!important;color:#fff!important}body.print-expense-statement #expenseStatement .expense-statement-table tfoot th{background:#f2e7c3!important;color:#614b1d!important}body.print-expense-statement #expenseStatement .expense-statement-block h5{background:#f5f7fa!important;color:#203b5e!important;border-bottom-color:#c79a43!important}body.print-expense-statement #expenseStatement .expense-statement-note{background:#fbf8f1!important}}
 </style>
-<script id="grandio-expense-statement-print">window.addEventListener('grandio:languagechange',()=>{try{window.renderExpenses?.()}catch(_){}});window.printExpenseStatement=function(){window.renderExpenses?.();if(!document.getElementById('expenseStatement'))return;document.body.classList.add('print-expense-statement');const cleanup=()=>document.body.classList.remove('print-expense-statement');window.addEventListener('afterprint',cleanup,{once:true});setTimeout(()=>{window.print();setTimeout(cleanup,1200)},80)};</script>
+<script id="grandio-expense-statement-print">
+window.addEventListener('grandio:languagechange',()=>{try{window.renderExpenses?.()}catch(_){}});
+window.printExpenseStatement=function(){
+  window.renderExpenses?.();
+  const source=document.getElementById('expenseStatement');
+  if(!source)return;
+  const w=window.open('','_blank');
+  if(!w){alert('اسمح بالنوافذ المنبثقة لطباعة الكشف');return;}
+  const report=source.cloneNode(true);
+  report.querySelectorAll('.expense-statement-actions,button').forEach(el=>el.remove());
+  report.querySelector('.expense-statement-header')?.remove();
+  const printedAt=new Intl.DateTimeFormat('en-GB',{year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const styles=`
+    @page{size:A4 landscape;margin:10mm}
+    *{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+    html,body{margin:0;padding:0;background:#fff;color:#183047;font-family:Tahoma,Arial,sans-serif;font-size:10pt}
+    body{direction:rtl}
+    .sheet{width:100%;margin:0 auto}
+    .letterhead{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 0 12px;border-bottom:3px solid #c49a45;margin-bottom:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand-mark{width:48px;height:48px;border:2px solid #c49a45;border-radius:10px;display:grid;place-items:center;color:#17324b;font-weight:800;font-size:12px}
+    .brand-name{font-size:17pt;font-weight:800;color:#17324b;letter-spacing:.4px}
+    .brand-sub{font-size:9pt;color:#657789;margin-top:4px}
+    .doc-title{text-align:left;color:#17324b}
+    .doc-title strong{display:block;font-size:15pt}
+    .doc-title span{display:block;margin-top:5px;font-size:9pt;color:#687b8c;direction:ltr}
+    #expenseStatement{display:block!important;position:static!important;width:100%!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;color:#183047!important}
+    .expense-statement-meta{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+    .expense-statement-meta>div{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;background:#f4f6f8!important;border:1px solid #ccd4dc;border-radius:5px}
+    .expense-statement-meta span{font-size:8pt;color:#667789}
+    .expense-statement-meta b{font-size:9pt;color:#17324b}
+    .expense-statement-cards{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 12px}
+    .expense-statement-card{padding:9px!important;border:1px solid #ccd4dc!important;border-radius:5px!important;background:#fff!important;min-height:54px}
+    .expense-statement-card small{display:block;font-size:8pt;color:#657789!important}
+    .expense-statement-card strong{display:block;margin-top:6px;font-size:12pt;color:#17324b!important;font-variant-numeric:tabular-nums}
+    .expense-statement-card.main{background:#17324b!important;border-color:#17324b!important}
+    .expense-statement-card.main small,.expense-statement-card.main strong{color:#fff!important}
+    .expense-statement-grid{display:grid!important;grid-template-columns:1.2fr .8fr;gap:10px;align-items:start}
+    .expense-statement-block{min-width:0;border:1px solid #cbd4dc!important;border-radius:5px!important;overflow:hidden;background:#fff!important;break-inside:avoid}
+    .expense-statement-block h5{margin:0;padding:8px 10px;background:#edf1f4!important;border-bottom:2px solid #c49a45!important;color:#17324b!important;font-size:9pt}
+    .expense-statement-table-wrap{overflow:visible!important}
+    .expense-statement-table{width:100%!important;min-width:0!important;border-collapse:collapse!important;table-layout:auto;font-size:8pt!important}
+    .expense-statement-table th,.expense-statement-table td{padding:6px 5px!important;border:1px solid #ccd4dc!important;text-align:center!important;white-space:normal!important;line-height:1.35}
+    .expense-statement-table thead th{background:#17324b!important;color:#fff!important;font-size:7.5pt!important}
+    .expense-statement-table tbody td{color:#20364a!important}
+    .expense-statement-table tbody tr:nth-child(even) td{background:#f5f7f9!important}
+    .expense-statement-table tfoot th{background:#f2e8c9!important;color:#604c20!important;font-weight:800}
+    .expense-statement-note{margin:9px 0 0;padding:7px 9px;border-right:3px solid #c49a45;background:#f7f8fa!important;color:#617487!important;font-size:7.5pt;line-height:1.5}
+    .signature-row{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:22px;padding-top:10px;border-top:1px solid #cbd4dc}
+    .signature{padding-top:18px;border-bottom:1px solid #9aa8b4;text-align:center;color:#526779;font-size:8pt}
+    .print-footer{display:flex;justify-content:space-between;gap:12px;margin-top:10px;padding-top:6px;border-top:1px solid #d8dee4;color:#71808e;font-size:7pt}
+    .ltr-number{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+    @media print{.sheet{break-after:avoid-page}}
+  `;
+  w.document.open();
+  w.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>كشف المصروفات الرسمي - Grandio RMS</title><style>${styles}</style></head><body><main class="sheet"><header class="letterhead"><div class="brand"><div class="brand-mark">GR</div><div><div class="brand-name">GRANDIO RMS</div><div class="brand-sub">نظام إدارة الفنادق والتقارير المالية</div></div></div><div class="doc-title"><strong>كشف المصروفات</strong><span>OFFICIAL EXPENSE STATEMENT</span></div></header>${report.outerHTML}<section class="signature-row"><div class="signature">إعداد الكشف</div><div class="signature">المراجعة</div><div class="signature">الاعتماد</div></section><footer class="print-footer"><span>Grandio RMS · كشف رسمي للاستخدام الإداري</span><span>تاريخ الطباعة: <b class="ltr-number">${printedAt}</b></span></footer></main></body></html>`);
+  w.document.close();
+  w.focus();
+  setTimeout(()=>w.print(),300);
+};
+</script>
 
 <style id="local-reservation-row-hover-neutralizer">
 /* محلي فقط: إلغاء لون التحويم الفاتح بصفوف قائمة الحجوزات القادمة؛ النقر والتركيز وباقي الوظائف محفوظة. */
