@@ -1431,6 +1431,61 @@ body.channel-report-expanded #channelReport .channel-report-table td:not(:first-
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Grandio RMS">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style id="expenses-light-cyan-theme">
+/* لوحة المصروفات: استبدال الأحمر والوردي بلمسات سماوية فاتحة وواضحة. */
+#expenses .kpi.red{background:linear-gradient(145deg,#f2fbfc,#e8f5f7)!important;border-color:#c6e1e6!important}
+#expenses .kpi.red small{color:#58717c!important}
+#expenses .kpi.red strong{color:#285d70!important}
+#expenses #expenseStatement{border-color:#c6e1e6!important;background:linear-gradient(145deg,#fff,#f7fcfd)!important}
+#expenses #expenseStatement .expense-statement-header{border-bottom-color:#b7dce2!important}
+#expenses #expenseStatement .expense-statement-eyebrow{color:#397487!important}
+#expenses #expenseStatement .expense-statement-meta>div{background:#f3fafb!important;border-color:#d5e8eb!important}
+#expenses #expenseStatement .expense-statement-card{border-color:#d1e5e9!important;border-top-color:#afd6de!important;background:#f5fbfc!important}
+#expenses #expenseStatement .expense-statement-card.main{background:#e8f5f7!important;border-color:#afd6de!important;border-top-color:#86c3ce!important}
+#expenses #expenseStatement .expense-statement-card.main small,#expenses #expenseStatement .expense-statement-card.main strong{color:#234f60!important}
+#expenses #expenseStatement .expense-statement-block{border-color:#d1e2e6!important}
+#expenses #expenseStatement .expense-statement-block h5{background:#eff8fa!important;border-bottom-color:#afd6de!important}
+#expenses #expenseStatement .expense-statement-table tfoot th{background:#e9f5f7!important;color:#264f5e!important}
+#expenses #expenseStatement .expense-statement-note{border-right-color:#9fcbd4!important;background:#f2f9fa!important}
+#expenses #expenseStatement .expense-statement-actions .btn.gold{background:linear-gradient(135deg,#e6f3f5,#cce8ed)!important;border-color:#b6dce2!important;color:#234858!important}
+</style>
+<style id="expenses-readable-layout">
+/* تحسين مقروئية لوحة المصروفات: خطوط أوضح، خانات أوسع، ومسافات مريحة. */
+#expenses .kpis{gap:14px;margin:18px 0}
+#expenses .kpi{min-height:112px;padding:19px}
+#expenses .kpi small{font-size:12px;line-height:1.7}
+#expenses .kpi strong{font-size:25px}
+#expenses .filters{gap:11px}
+#expenses .filters label{font-size:12px}
+#expenses .filters .input{min-width:175px;min-height:42px;padding:8px 10px;font-size:13px}
+#expenses #expenseStatement{padding:22px;margin-top:16px}
+#expenses #expenseStatement .expense-statement-header{padding-bottom:15px}
+#expenses #expenseStatement .expense-statement-eyebrow{font-size:11px}
+#expenses #expenseStatement .expense-statement-header h4{font-size:19px;line-height:1.5}
+#expenses #expenseStatement .expense-statement-header p{font-size:12px;line-height:1.8}
+#expenses #expenseStatement .expense-statement-meta{gap:12px;margin:15px 0}
+#expenses #expenseStatement .expense-statement-meta>div{padding:13px 15px;border-radius:11px}
+#expenses #expenseStatement .expense-statement-meta span{font-size:12px}
+#expenses #expenseStatement .expense-statement-meta b{font-size:14px}
+#expenses #expenseStatement .expense-statement-cards{gap:12px;margin:15px 0}
+#expenses #expenseStatement .expense-statement-card{padding:16px!important;border-radius:12px!important;min-height:88px}
+#expenses #expenseStatement .expense-statement-card small{font-size:12px;line-height:1.65}
+#expenses #expenseStatement .expense-statement-card strong{font-size:21px;margin-top:9px}
+#expenses #expenseStatement .expense-statement-grid{grid-template-columns:minmax(0,1.28fr) minmax(360px,.82fr);gap:16px}
+#expenses #expenseStatement .expense-statement-block h5{padding:13px 15px;font-size:14px}
+#expenses #expenseStatement .expense-statement-table{font-size:12px}
+#expenses #expenseStatement .expense-statement-table th,#expenses #expenseStatement .expense-statement-table td{padding:11px 9px;font-size:12px;line-height:1.6}
+#expenses #expenseStatement .expense-statement-block:first-child .expense-statement-table{min-width:680px}
+#expenses #expenseStatement .expense-statement-block:nth-child(2) .expense-statement-table{min-width:440px}
+#expenses #expenseStatement .expense-statement-table thead th{font-size:11px}
+#expenses #expenseStatement .expense-statement-table tfoot th{font-size:12px;padding:12px 9px}
+#expenses #expenseStatement .expense-statement-note{margin-top:14px;padding:11px 13px;font-size:11px;line-height:1.8}
+#expenses .expenses-ledger-table{min-width:1320px;font-size:12px}
+#expenses .expenses-ledger-table thead th{font-size:12px;padding:13px 11px}
+#expenses .expenses-ledger-table tbody td{font-size:12px;padding:14px 11px;line-height:1.65}
+@media(max-width:1100px){#expenses #expenseStatement .expense-statement-grid{grid-template-columns:1fr}#expenses #expenseStatement .expense-statement-block:first-child .expense-statement-table{min-width:680px}}
+@media(max-width:700px){#expenses #expenseStatement{padding:15px}#expenses #expenseStatement .expense-statement-header h4{font-size:17px}#expenses #expenseStatement .expense-statement-card strong{font-size:17px}#expenses .filters label{min-width:100%}#expenses .filters .input{min-width:0}}
+</style>
 </head>
 <body>
 <div class="shell">
@@ -1691,7 +1746,7 @@ body.channel-report-expanded #channelReport .channel-report-table td:not(:first-
     <div class="field"><label for="expenseDate">التاريخ</label><input class="input" id="expenseDate" type="date" required></div><div class="field"><label for="expenseBranch">الفندق</label><select class="input" id="expenseBranch" required onchange="fillCafeSelect('expenseBranch','expenseCafe')"></select></div><div class="field"><label for="expenseCafe">الجهة داخل الفندق</label><select class="input" id="expenseCafe"></select></div><div class="field"><label for="expenseCategory">تصنيف المصروف</label><select class="input" id="expenseCategory"><option>تشغيل</option><option>صيانة</option><option>مشتريات</option><option>رواتب وأجور</option><option>مرافق وخدمات</option><option>تسويق</option><option>نقل وضيافة</option><option value="مصروفات خاصة">مصروفات خاصة</option><option>أخرى</option></select></div><div class="field"><label for="expenseDescription">البيان</label><input class="input" id="expenseDescription" maxlength="160" required placeholder="وصف المصروف"></div>
     <div class="field"><label for="expenseAmount">المبلغ (ر.س)</label><input class="input" id="expenseAmount" type="number" min="-999999999" step="0.01" required></div><div class="field"><label for="expenseMethod">طريقة الدفع</label><select class="input" id="expenseMethod"><option>نقدي</option><option>شبكة مدى</option><option>تحويل بنكي</option><option>بطاقة</option><option>آجل</option><option>أخرى</option></select></div><div class="field"><label for="expenseSource">مصدر الخصم</label><select class="input" id="expenseSource"><option value="custody">الخصم من العهدة</option><option value="separate">مصدر مستقل (لا يخصم من الإيرادات)</option><option value="revenues">الخصم من الإيرادات</option><option value="claim">مطالبة سداد لاحقاً</option></select></div><details class="extra-fields"><summary>تفاصيل إضافية (اختياري)</summary><div class="extra-fields-grid"><div class="field"><label for="expensePayee">المستفيد / المورد</label><input class="input" id="expensePayee" maxlength="120"></div><div class="field"><label for="expenseReference">رقم المرجع</label><input class="input" id="expenseReference" maxlength="100"></div><div class="field wide"><label for="expenseNote">ملاحظات</label><textarea class="input" id="expenseNote" rows="2" maxlength="500"></textarea></div></div></details><div class="field wide form-actions"><button class="btn gold" type="submit">حفظ المصروف وإضافة التالي</button><button class="btn" type="button" id="expenseCancel" style="display:none" onclick="closeExpenseForm()">إلغاء التعديل</button></div>
    </form><p class="hint">المصروف النقدي يخصم تلقائيًا من العهدة النقدية المفتوحة. إذا لم توجد عهدة كافية يُحفظ المصروف، ويظهر مبلغ المصروف في المؤشرات والتسجيل اليومي بالسالب، كما يظهر صافي رصيد العهدة بالسالب حتى تتم تغطيته. يمكن اختيار مصدر مستقل دون خصم المصروف من الإيرادات أو العهدة؛ ولا يُخصم من الإيرادات إلا عند اختيار ذلك صراحةً. التعديل والحذف يعيدان احتساب الرصيد تلقائيًا، أما اختيار الخصم من الإيرادات فيسجل المصروف كمصروف مباشر ولا يخصم من العهدة.</p></div>
-   <div class="panel"><div class="section-head"><h3>سجل المصروفات</h3><div class="filters"><label>نطاق الفندق <select class="input" id="expensesBranchFilter" onchange="renderExpenses()"><option value="*">جميع الفنادق</option></select></label><label>نوع التقرير <select class="input" id="expensesReportPeriod" onchange="renderExpenses()"><option value="daily">يومي</option><option value="monthly" selected>شهري</option><option value="yearly">سنوي</option><option value="custom">نطاق محدد</option></select></label><label id="expensesDailyField" style="display:none">التاريخ <input class="input" id="expensesDailyDate" type="date" onchange="renderExpenses()"></label><label id="expensesMonthField">الشهر <input class="input" id="expensesMonth" type="month" onchange="renderExpenses()"></label><label id="expensesYearField" style="display:none">السنة <input class="input" id="expensesYear" type="number" min="2000" max="2100" step="1" inputmode="numeric" onchange="renderExpenses()"></label><label id="expensesFromField" style="display:none">من تاريخ <input class="input" id="expensesFrom" type="date" onchange="renderExpenses()"></label><label id="expensesToField" style="display:none">إلى تاريخ <input class="input" id="expensesTo" type="date" onchange="renderExpenses()"></label><label>بحث <input class="input" id="expensesSearch" type="search" placeholder="البيان أو المورد أو المرجع" oninput="renderExpenses()"></label></div></div><section id="expenseStatement" class="expense-statement" aria-live="polite"><div class="expense-statement-header"><div><span class="expense-statement-eyebrow">GRANDIO · EXPENSE STATEMENT</span><h4>كشف المصروفات حسب الفندق والتصنيف</h4><p>ملخص مالي من السجلات المسجلة للفترة والفندق المحددين.</p></div><div class="expense-statement-actions"><button class="btn gold" type="button" onclick="printExpenseStatement()">طباعة الكشف</button></div></div><div class="expense-statement-meta"><div><span>فترة التقرير</span><b id="expenseStatementPeriod">—</b></div><div><span>الفندق</span><b id="expenseStatementHotel">—</b></div></div><div class="expense-statement-cards"><article class="expense-statement-card main"><small>إجمالي صافي المصروفات</small><strong id="expenseStatementNet">0.00 ر.س</strong></article><article class="expense-statement-card"><small>عدد الحركات</small><strong id="expenseStatementCount">0</strong></article><article class="expense-statement-card"><small>مصروفات من العهدة</small><strong id="expenseStatementCustody">0.00 ر.س</strong></article><article class="expense-statement-card"><small>مصروفات مخصومة من الإيرادات</small><strong id="expenseStatementRevenue">0.00 ر.س</strong></article></div><div class="expense-statement-grid"><section class="expense-statement-block"><h5>التوزيع حسب الفندق</h5><div class="expense-statement-table-wrap"><table class="expense-statement-table"><thead><tr><th>الفندق</th><th>عدد الحركات</th><th>صافي المصروفات</th><th>من العهدة</th><th>من الإيرادات</th></tr></thead><tbody id="expenseStatementHotelRows"></tbody><tfoot><tr><th>الإجمالي</th><th id="expenseStatementHotelCount">0</th><th id="expenseStatementHotelTotal">0.00 ر.س</th><th id="expenseStatementHotelCustody">0.00 ر.س</th><th id="expenseStatementHotelRevenue">0.00 ر.س</th></tr></tfoot></table></div></section><section class="expense-statement-block"><h5>التوزيع حسب التصنيف</h5><div class="expense-statement-table-wrap"><table class="expense-statement-table"><thead><tr><th>التصنيف</th><th>عدد الحركات</th><th>صافي المصروفات</th></tr></thead><tbody id="expenseStatementCategoryRows"></tbody><tfoot><tr><th>الإجمالي</th><th id="expenseStatementCategoryCount">0</th><th id="expenseStatementCategoryTotal">0.00 ر.س</th></tr></tfoot></table></div></section></div><p class="expense-statement-note">تعرض المجاميع صافي المبالغ المسجلة، بما فيها أي حركة عكسية أو استرداد بمبلغ سالب. البحث يرشّح سجل التفاصيل ولا يغيّر نطاق هذا الملخص.</p></section><div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>الفندق</th><th>القسم</th><th>التصنيف</th><th>البيان</th><th>المستفيد / المورد</th><th>المبلغ</th><th>طريقة الدفع</th><th>مصدر الخصم</th><th>المرجع</th><th>الإجراء</th></tr></thead><tbody id="expensesTable"></tbody></table></div><div id="expensesEmpty" class="empty">لا توجد مصروفات في الفترة الحالية.</div></div>
+   <div class="panel"><div class="section-head"><h3>سجل المصروفات</h3><div class="filters"><label>نطاق الفندق <select class="input" id="expensesBranchFilter" onchange="renderExpenses()"><option value="*">جميع الفنادق</option></select></label><label>نوع التقرير <select class="input" id="expensesReportPeriod" onchange="renderExpenses()"><option value="daily">يومي</option><option value="monthly" selected>شهري</option><option value="yearly">سنوي</option><option value="custom">نطاق محدد</option></select></label><label id="expensesDailyField" style="display:none">التاريخ <input class="input" id="expensesDailyDate" type="date" onchange="renderExpenses()"></label><label id="expensesMonthField">الشهر <input class="input" id="expensesMonth" type="month" onchange="renderExpenses()"></label><label id="expensesYearField" style="display:none">السنة <input class="input" id="expensesYear" type="number" min="2000" max="2100" step="1" inputmode="numeric" onchange="renderExpenses()"></label><label id="expensesFromField" style="display:none">من تاريخ <input class="input" id="expensesFrom" type="date" onchange="renderExpenses()"></label><label id="expensesToField" style="display:none">إلى تاريخ <input class="input" id="expensesTo" type="date" onchange="renderExpenses()"></label><label>بحث <input class="input" id="expensesSearch" type="search" placeholder="البيان أو المورد أو المرجع" oninput="renderExpenses()"></label></div></div><section id="expenseStatement" class="expense-statement" aria-live="polite"><div class="expense-statement-header"><div><span class="expense-statement-eyebrow">GRANDIO · EXPENSE STATEMENT</span><h4>كشف المصروفات حسب الفندق والتصنيف</h4><p>ملخص مالي من السجلات المسجلة للفترة والفندق المحددين.</p></div><div class="expense-statement-actions"><button class="btn gold" type="button" onclick="printExpenseStatement()">طباعة الكشف</button></div></div><div class="expense-statement-meta"><div><span>فترة التقرير</span><b id="expenseStatementPeriod">—</b></div><div><span>الفندق</span><b id="expenseStatementHotel">—</b></div></div><div class="expense-statement-cards"><article class="expense-statement-card main"><small>إجمالي صافي المصروفات</small><strong id="expenseStatementNet">0.00 ر.س</strong></article><article class="expense-statement-card"><small>عدد الحركات</small><strong id="expenseStatementCount">0</strong></article><article class="expense-statement-card"><small>مصروفات من العهدة</small><strong id="expenseStatementCustody">0.00 ر.س</strong></article><article class="expense-statement-card"><small>مصروفات مخصومة من الإيرادات</small><strong id="expenseStatementRevenue">0.00 ر.س</strong></article></div><div class="expense-statement-grid"><section class="expense-statement-block"><h5>التوزيع حسب الفندق</h5><div class="expense-statement-table-wrap"><table class="expense-statement-table"><thead><tr><th>الفندق</th><th>عدد الحركات</th><th>صافي المصروفات</th><th>من العهدة</th><th>من الإيرادات</th></tr></thead><tbody id="expenseStatementHotelRows"></tbody><tfoot><tr><th>الإجمالي</th><th id="expenseStatementHotelCount">0</th><th id="expenseStatementHotelTotal">0.00 ر.س</th><th id="expenseStatementHotelCustody">0.00 ر.س</th><th id="expenseStatementHotelRevenue">0.00 ر.س</th></tr></tfoot></table></div></section><section class="expense-statement-block"><h5>التوزيع حسب التصنيف</h5><div class="expense-statement-table-wrap"><table class="expense-statement-table"><thead><tr><th>التصنيف</th><th>عدد الحركات</th><th>صافي المصروفات</th></tr></thead><tbody id="expenseStatementCategoryRows"></tbody><tfoot><tr><th>الإجمالي</th><th id="expenseStatementCategoryCount">0</th><th id="expenseStatementCategoryTotal">0.00 ر.س</th></tr></tfoot></table></div></section></div><p class="expense-statement-note">تعرض المجاميع صافي المبالغ المسجلة، بما فيها أي حركة عكسية أو استرداد بمبلغ سالب. البحث يرشّح سجل التفاصيل ولا يغيّر نطاق هذا الملخص.</p></section><div class="table-wrap"><table class="expenses-ledger-table"><thead><tr><th>التاريخ</th><th>الفندق</th><th>القسم</th><th>التصنيف</th><th>البيان</th><th>المستفيد / المورد</th><th>المبلغ</th><th>طريقة الدفع</th><th>مصدر الخصم</th><th>المرجع</th><th>الإجراء</th></tr></thead><tbody id="expensesTable"></tbody></table></div><div id="expensesEmpty" class="empty">لا توجد مصروفات في الفترة الحالية.</div></div>
      <div class="panel" id="abuAmmarUnifiedLedger" hidden>
     <div class="section-heading"><div><span class="eyebrow">GRANDIO · UNIFIED EXPENSES</span><h3>مصروفات خاصة</h3><p class="hint">كشوف وسندات وتقارير من سجل المصروفات الموحد. كل حركة تُحفظ مرة واحدة فقط، ولا تُخصم من الإيرادات إلا عند اختيار ذلك صراحةً.</p></div><div class="hero-actions"><button class="btn" type="button" onclick="closeAbuAmmarExpenseLedger()">العودة للمصروفات العامة</button><button class="btn gold" type="button" onclick="printAbuAmmarExpenseReport()">طباعة كشف / تقرير</button></div></div>
     <div class="filters"><label>الفندق<select class="input" id="abuUnifiedBranchFilter"><option value="*">جميع الفنادق</option></select></label><label>من تاريخ<input class="input" id="abuUnifiedFrom" type="date"></label><label>إلى تاريخ<input class="input" id="abuUnifiedTo" type="date"></label><button class="btn cyan" type="button" id="abuUnifiedRefresh">تحديث الكشف</button></div>
@@ -9603,10 +9658,10 @@ window.printExpenseStatement=function(){
     html,body{margin:0;padding:0;background:#fff;color:#183047;font-family:Tahoma,Arial,sans-serif;font-size:10pt}
     body{direction:rtl}
     .sheet{width:100%;margin:0 auto}
-    .letterhead{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 0 12px;border-bottom:3px solid #c49a45;margin-bottom:12px}
+    .letterhead{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 0 12px;border-bottom:3px solid #abd7df;margin-bottom:12px}
     .brand{display:flex;align-items:center;gap:12px}
-    .brand-mark{width:48px;height:48px;border:2px solid #c49a45;border-radius:10px;display:grid;place-items:center;color:#17324b;font-weight:800;font-size:12px}
-    .brand-name{font-size:17pt;font-weight:800;color:#17324b;letter-spacing:.4px}
+    .brand-mark{width:48px;height:48px;border:2px solid #abd7df;border-radius:10px;display:grid;place-items:center;color:#17324b;font-weight:800;font-size:12px}
+    .brand-name{font-size:18pt;font-weight:800;color:#17324b;letter-spacing:.4px}
     .brand-sub{font-size:9pt;color:#657789;margin-top:4px}
     .doc-title{text-align:left;color:#17324b}
     .doc-title strong{display:block;font-size:15pt}
@@ -9615,23 +9670,23 @@ window.printExpenseStatement=function(){
     .expense-statement-meta{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
     .expense-statement-meta>div{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;background:#f4f6f8!important;border:1px solid #ccd4dc;border-radius:5px}
     .expense-statement-meta span{font-size:8pt;color:#667789}
-    .expense-statement-meta b{font-size:9pt;color:#17324b}
+    .expense-statement-meta b{font-size:10pt;color:#17324b}
     .expense-statement-cards{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 12px}
     .expense-statement-card{padding:9px!important;border:1px solid #ccd4dc!important;border-radius:5px!important;background:#fff!important;min-height:54px}
     .expense-statement-card small{display:block;font-size:8pt;color:#657789!important}
-    .expense-statement-card strong{display:block;margin-top:6px;font-size:12pt;color:#17324b!important;font-variant-numeric:tabular-nums}
-    .expense-statement-card.main{background:#17324b!important;border-color:#17324b!important}
-    .expense-statement-card.main small,.expense-statement-card.main strong{color:#fff!important}
+    .expense-statement-card strong{display:block;margin-top:6px;font-size:13pt;color:#17324b!important;font-variant-numeric:tabular-nums}
+    .expense-statement-card.main{background:#e8f5f7!important;border-color:#abd7df!important}
+    .expense-statement-card.main small,.expense-statement-card.main strong{color:#234f60!important}
     .expense-statement-grid{display:grid!important;grid-template-columns:1.2fr .8fr;gap:10px;align-items:start}
     .expense-statement-block{min-width:0;border:1px solid #cbd4dc!important;border-radius:5px!important;overflow:hidden;background:#fff!important;break-inside:avoid}
-    .expense-statement-block h5{margin:0;padding:8px 10px;background:#edf1f4!important;border-bottom:2px solid #c49a45!important;color:#17324b!important;font-size:9pt}
+    .expense-statement-block h5{margin:0;padding:8px 10px;background:#eff8fa!important;border-bottom:2px solid #abd7df!important;color:#17324b!important;font-size:9pt}
     .expense-statement-table-wrap{overflow:visible!important}
-    .expense-statement-table{width:100%!important;min-width:0!important;border-collapse:collapse!important;table-layout:auto;font-size:8pt!important}
+    .expense-statement-table{width:100%!important;min-width:0!important;border-collapse:collapse!important;table-layout:auto;font-size:9pt!important}
     .expense-statement-table th,.expense-statement-table td{padding:6px 5px!important;border:1px solid #ccd4dc!important;text-align:center!important;white-space:normal!important;line-height:1.35}
-    .expense-statement-table thead th{background:#17324b!important;color:#fff!important;font-size:7.5pt!important}
+    .expense-statement-table thead th{background:#17324b!important;color:#fff!important;font-size:8.5pt!important}
     .expense-statement-table tbody td{color:#20364a!important}
     .expense-statement-table tbody tr:nth-child(even) td{background:#f5f7f9!important}
-    .expense-statement-table tfoot th{background:#f2e8c9!important;color:#604c20!important;font-weight:800}
+    .expense-statement-table tfoot th{background:#e8f5f7!important;color:#234f60!important;font-weight:800}
     .expense-statement-note{margin:9px 0 0;padding:7px 9px;border-right:3px solid #c49a45;background:#f7f8fa!important;color:#617487!important;font-size:7.5pt;line-height:1.5}
     .signature-row{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:22px;padding-top:10px;border-top:1px solid #cbd4dc}
     .signature{padding-top:18px;border-bottom:1px solid #9aa8b4;text-align:center;color:#526779;font-size:8pt}
