@@ -8104,6 +8104,7 @@ async function resolveMembership(user){
  if(member.hotel_id){
   const {data:hotel,error:hotelError}=await client.from('hotels').select('id,name').eq('id',member.hotel_id).maybeSingle();
   if(hotelError)throw hotelError;
+  if(!hotel)throw new Error('تعذر الوصول إلى الفندق المرتبط بهذا الحساب. تحقق من صلاحيات الفندق ثم أعد المحاولة.');
   localBranch=mirrorCloudCompanyAndHotel(organization,hotel);
  }
  sessionUser=user;
@@ -8128,8 +8129,8 @@ async function ensureClient(){
  client=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});window.__grandioSupabase=client;return client;
 }
 window.__grandioEnsureSupabaseClient=ensureClient;
-async function login(e){e.preventDefault();message('');const btn=q('grandioCloudLoginButton');if(btn){btn.disabled=true;btn.textContent='جارٍ تسجيل الدخول…'}
- try{await ensureClient();const email=q('grandioCloudEmail').value.trim(),password=q('grandioCloudPassword').value;const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;await afterAuth(data.user||data.session?.user)}catch(err){console.error('Grandio sign-in failed',err);message('تعذّر تسجيل الدخول. تحقّق من البريد الإلكتروني وكلمة المرور ثم حاول مجدداً.',true)}finally{if(btn){btn.disabled=false;btn.textContent='دخول سحابي'}}
+async function login(e){e.preventDefault();message('');const btn=q('grandioCloudLoginButton');let credentialsAccepted=false;if(btn){btn.disabled=true;btn.textContent='جارٍ تسجيل الدخول…'}
+ try{await ensureClient();const email=q('grandioCloudEmail').value.trim(),password=q('grandioCloudPassword').value;const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;credentialsAccepted=true;await afterAuth(data.user||data.session?.user)}catch(err){console.error('Grandio sign-in failed',err);if(credentialsAccepted){try{await client?.auth?.signOut()}catch(_){}sessionUser=null;message('تم التحقق من البريد وكلمة المرور، لكن تعذر تحميل عضوية الشركة أو الفندق. أعد المحاولة؛ وإذا استمرت المشكلة أرسل هذه الرسالة للمدير.',true)}else message('تعذّر تسجيل الدخول. تحقّق من البريد الإلكتروني وكلمة المرور ثم حاول مجدداً.',true)}finally{if(btn){btn.disabled=false;btn.textContent='دخول سحابي'}}
 }
 async function createOrganization(e){e.preventDefault();message('');const btn=q('grandioCreateOrgButton');if(btn){btn.disabled=true;btn.textContent='جارٍ إنشاء الشركة والفندق…'}
  try{
