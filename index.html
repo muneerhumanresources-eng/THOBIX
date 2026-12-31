@@ -9967,3 +9967,49 @@ function toggleExpenseStatementPanel(forceOpen){const panel=document.getElementB
 
 <style id="hr-pane-isolation-fix-v1">#hotelReservations [data-hr-pane][hidden]{display:none!important}</style>
 <script id="hr-view-navigation-isolation-fix-v1">(()=>{const install=()=>{const original=window.showView,root=document.getElementById('hotelReservations');if(!root||typeof original!=='function'||original.__hrPaneIsolationWrapped)return;const wrapped=function(view,...args){if(String(view)==='hotelReservations')root.style.removeProperty('display');const result=original.apply(this,[view,...args]);if(root.classList.contains('active')){root.style.removeProperty('display');if(typeof window.hotelReservationPage==='function')window.hotelReservationPage(window.__hotelReservationPage||'dashboard')}else if(document.querySelector('.view.active')){root.style.setProperty('display','none','important');document.querySelectorAll('[data-hr-pane]').forEach(pane=>{if(!root.contains(pane))pane.hidden=true})}return result};wrapped.__hrPaneIsolationWrapped=true;window.showView=wrapped};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(install,0),{once:true});else setTimeout(install,0)})();</script>
+<script id="hotel-manager-custody-scope-v30">
+(()=>{
+ const ids=['custodyBranch','custodyBranchFilter','custodyExpenseBranch','custodyPremiumBranch','custodyDeleteBranch'];
+ const q=id=>document.getElementById(id), restricted=()=>typeof authCurrent!=='undefined'&&!!authCurrent&&typeof canViewAllBranches==='function'&&!canViewAllBranches();
+ const assigned=()=>typeof assignedBranchScope==='function'?String(assignedBranchScope()||''):'';
+ const lock=()=>{
+  if(!restricted()){
+   ids.forEach(id=>{const el=q(id);if(el)el.disabled=false});
+   const cafe=q('custodyDeleteCafe');if(cafe)cafe.disabled=false;
+   return;
+  }
+  const bid=assigned()||'__NO_ASSIGNED_HOTEL__';
+  const hotel=(typeof db!=='undefined'?(db.branches||[]):[]).find(x=>String(x.id)===bid);
+  const label=hotel?.name||'لا يوجد فندق معيّن لهذا الحساب';
+  ids.forEach(id=>{
+   const el=q(id);if(!el)return;
+   const current=[...(el.options||[])];
+   const correct=current.length===1&&String(current[0].value)===bid&&current[0].textContent===label;
+   if(!correct)el.innerHTML=`<option value="${typeof window.esc==='function'?window.esc(bid):bid}">${typeof window.esc==='function'?window.esc(label):label}</option>`;
+   el.value=bid;el.disabled=true;
+  });
+  const branch=q('custodyBranch'),cafe=q('custodyCafe');
+  if(branch&&cafe&&typeof window.fillCafeSelect==='function')window.fillCafeSelect('custodyBranch','custodyCafe',cafe.value||'');
+  const delCafe=q('custodyDeleteCafe');
+  if(delCafe){
+   const old=delCafe.value||'*',cafes=(typeof db!=='undefined'?(db.cafes||[]):[]).filter(x=>String(x.branchId)===bid);
+   const options=['<option value="*">الفندق والكافيه معًا</option>',...cafes.map(x=>`<option value="${typeof window.esc==='function'?window.esc(x.id):x.id}">${typeof window.esc==='function'?window.esc(x.name):x.name}</option>`)];
+   const wanted=cafes.some(x=>String(x.id)===String(old))?String(old):'*';
+   const expected=options.join('');if(delCafe.innerHTML!==expected)delCafe.innerHTML=expected;
+   delCafe.value=wanted;delCafe.disabled=true;
+  }
+ };
+ if(typeof window.activeScope==='function'&&!window.activeScope.__v30NoUnassignedScope){
+  const base=window.activeScope;
+  const scopedActive=function(...args){if(restricted()&&!assigned())return '__NO_ASSIGNED_HOTEL__';return base.apply(this,args)};
+  scopedActive.__v30NoUnassignedScope=true;window.activeScope=scopedActive;
+ }
+ const wrap=(name)=>{
+  const base=window[name];if(typeof base!=='function'||base.__v30CustodyScope)return;
+  const wrapped=function(...args){lock();try{return base.apply(this,args)}finally{lock();setTimeout(lock,0);setTimeout(lock,40)}};
+  wrapped.__v30CustodyScope=true;window[name]=wrapped;
+ };
+ ['renderCustody','renderCustodyExpenseReport','printCustodyExpenseReport','renderCustodyPremium','previewSafeCustodyDelete','safeDeletePreviousCustodies','safeCustodyDeleteTargets'].forEach(wrap);
+ lock();setTimeout(lock,0);setTimeout(lock,60);setTimeout(lock,250);
+})();
+</script>
