@@ -1661,6 +1661,26 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 </script>
+<style id="animated-kpi-cards-v67">
+@keyframes kpiCardRise{0%{opacity:0;transform:translateY(12px) scale(.985)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes kpiSheenSweep{0%{transform:translateX(140%) skewX(-18deg);opacity:0}20%{opacity:.75}100%{transform:translateX(-190%) skewX(-18deg);opacity:0}}
+@media screen{
+ body .kpi{--tile-bg1:#e7faff;--tile-bg2:#c9f0f7;--tile-border:#8bd9e8;--tile-ink:#173b52;--tile-value:#087d98;position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--tile-border);border-radius:16px;background:linear-gradient(138deg,var(--tile-bg1),var(--tile-bg2));color:var(--tile-ink);box-shadow:0 8px 20px #06172a20,inset 0 1px #ffffffc9;transition:transform .28s cubic-bezier(.2,.75,.25,1),box-shadow .28s,border-color .28s;animation:kpiCardRise .52s cubic-bezier(.2,.75,.25,1) both;animation-delay:calc(var(--tile-order,0)*55ms)}
+ body .kpi::before{content:"";position:absolute;z-index:-1;width:110px;height:110px;top:-58px;left:-37px;border-radius:50%;background:radial-gradient(circle,#ffffffa8 0,transparent 70%);pointer-events:none}
+ body .kpi::after{content:"";position:absolute;z-index:2;inset:-40% auto -40% -65%;width:34%;transform:translateX(140%) skewX(-18deg);background:linear-gradient(90deg,transparent,#ffffff9c,transparent);opacity:0;pointer-events:none}
+ body .kpi:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--tile-border),#ffffff 22%);box-shadow:0 15px 30px #06172a32,0 0 0 3px color-mix(in srgb,var(--tile-border),transparent 79%),inset 0 1px #ffffffd9}
+ body .kpi:hover::after{animation:kpiSheenSweep .85s ease-out}
+ body .kpi>*{position:relative;z-index:1}
+ body .kpi small{color:#355165}
+ body .kpi strong{color:var(--tile-value)}
+ body .kpi.gold,body .kpi.amber,body .kpi.kpi-outstanding,body .kpi.kpi-sales{--tile-bg1:#fff9e7;--tile-bg2:#f8e7b8;--tile-border:#e9ca73;--tile-ink:#514019;--tile-value:#9b7012}
+ body .kpi.green,body .kpi.paid,body .kpi.kpi-revenue,body .kpi.kpi-collected{--tile-bg1:#e8fff5;--tile-bg2:#c4efd9;--tile-border:#83d6ad;--tile-ink:#204c3b;--tile-value:#16764d}
+ body .kpi.red,body .kpi.rose,body .kpi.kpi-expense,body .kpi.kpi-deficit,body .kpi.kpi-custody-expense{--tile-bg1:#fff0f2;--tile-bg2:#f7cdd3;--tile-border:#e9a1ae;--tile-ink:#59323a;--tile-value:#a63e53}
+ body .kpi.purple,body .kpi.kpi-custody-return{--tile-bg1:#f5f0ff;--tile-bg2:#ded2fb;--tile-border:#bca7eb;--tile-ink:#42345f;--tile-value:#7050ac}
+ body .kpi.blue{--tile-bg1:#eef5ff;--tile-bg2:#d2e3ff;--tile-border:#a8c7f4;--tile-ink:#293e60;--tile-value:#416db2}
+ body .kpis>.kpi:nth-child(1){--tile-order:0}body .kpis>.kpi:nth-child(2){--tile-order:1}body .kpis>.kpi:nth-child(3){--tile-order:2}body .kpis>.kpi:nth-child(4){--tile-order:3}body .kpis>.kpi:nth-child(5){--tile-order:4}body .kpis>.kpi:nth-child(6){--tile-order:5}body .kpis>.kpi:nth-child(7){--tile-order:6}body .kpis>.kpi:nth-child(8){--tile-order:7}
+}
+</style>
 </head>
 <body>
 <div class="shell">
